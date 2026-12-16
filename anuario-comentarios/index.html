@@ -149,16 +149,16 @@ h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:M
 @media(max-width:700px){.lg-bar{height:54px}.lg-sec-t{display:none}.lg-btn{padding:9px 14px;font-size:11px}.lg-nav{justify-content:flex-start;height:40px;font-size:14px}html{scroll-padding-top:104px}}
 /* ---- Portada estilo especial: título partido + figuras recortadas ---- */
 .portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100vh - 109px),760px);background:#fff;border-bottom:1px solid var(--rule)}
-.portada-txt{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(40px,6vw,80px) max(4vw,20px)}
+.portada-txt{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:clamp(40px,6vw,80px) max(4vw,20px)}
 .portada-txt>*{width:min(100%,560px)}
 .portada .kick{margin-bottom:22px}
-.tit{display:flex;flex-direction:column;align-items:center;margin:0;font-family:Merriweather,Georgia,serif}
+.tit{display:flex;flex-direction:column;align-items:flex-start;margin:0;font-family:Merriweather,Georgia,serif}
 .t-s{display:block;font:400 clamp(22px,6.4cqi,36px)/1.15 Merriweather,Georgia,serif;letter-spacing:-.01em;color:var(--ink)}
 .t-big{display:block;font:800 clamp(56px,19cqi,124px)/.86 'Roboto Condensed','Arial Narrow',Roboto,sans-serif;text-transform:uppercase;letter-spacing:-.045em;margin:.04em 0 .1em}
 .t-a{color:var(--lg)}.t-b{color:#d6453d}
 .portada .lede{margin-top:30px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink2)}
 .portada-fig{position:relative;overflow:hidden;background:#fff}
-.portada-fig img{position:absolute;left:6%;right:6%;bottom:0;width:88%;height:80%;object-fit:contain;object-position:50% 100%;opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.portada-fig img{position:absolute;left:6%;right:6%;bottom:0;width:88%;height:88%;object-fit:contain;object-position:50% 100%;opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .portada-fig img.on{opacity:1;transform:none}
 .marca{position:absolute;z-index:2;top:clamp(18px,3vw,40px);right:clamp(18px,3vw,44px);margin:0;font:900 clamp(40px,4.4vw,64px)/.9 Merriweather,Georgia,serif;letter-spacing:-.04em;color:var(--ink)}
 .marca small{display:block;font:400 15px/1 Roboto,sans-serif;letter-spacing:.04em;margin:0 0 4px .2em}
@@ -217,7 +217,6 @@ h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:M
     <p class="lede rv">Dejamos 104.115 comentarios al pie de 18.515 notas. Nos enojamos, nos reímos para no llorar, alentamos a la Selección, recibimos al Papa y discutimos entre nosotros. Este es nuestro año, contado por lo que escribimos.</p>
   </div>
   <div class="portada-fig" aria-roledescription="carrusel" aria-label="Personajes del año">
-    <p class="marca" aria-hidden="true"><small>anuario</small>20<i>/</i>26</p>
     <img class="on" src="img/portada/messi.webp" alt="Messi festeja un gol en el Mundial">
     <img src="img/portada/papa.webp" alt="El papa León XIV saluda en la misa" loading="lazy">
     <img src="img/portada/pelli.webp" alt="El diputado Federico Pelli, antes de la agresión en La Madrid" loading="lazy">
