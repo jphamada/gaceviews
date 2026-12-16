@@ -167,6 +167,8 @@ h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:M
 .js .fig.rv b{transition:none}
 @media(max-width:900px){.intro .wrap{grid-template-columns:1fr}.toc{grid-template-columns:1fr 1fr;gap:24px}}
 @media(max-width:600px){.toc{grid-template-columns:1fr}.txt{font-size:17px}.photo{margin-bottom:28px}}
+/* En celular, las fotos de cabecera van de borde a borde, como los carruseles */
+@media(max-width:700px){.photo-wrap{padding:0;margin:0 calc(-1 * max(5vw,16px))}.photo{border-radius:0}}
 /* Con movimiento reducido: solo un fundido suave, sin desplazamientos */
 @media(prefers-reduced-motion:reduce){.js .rv{transform:none;transition:opacity .8s ease}.js .photo img,.js .chart .col,.js .chart .dy i,.js .chart .bar,.js .chart .stk,.js .chart .dy em{opacity:1;transform:none;clip-path:none;transition:none}}
 </style>
