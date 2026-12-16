@@ -148,7 +148,12 @@ h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:M
 .foot{background:#f4f4f4}.lg-flogo img{display:block;width:160px;height:auto;margin-bottom:18px}
 @media(max-width:700px){.lg-bar{height:54px}.lg-sec-t{display:none}.lg-btn{padding:9px 14px;font-size:11px}.lg-nav{justify-content:flex-start;height:40px;font-size:14px}html{scroll-padding-top:104px}}
 /* ---- Portada estilo especial: título partido + figuras recortadas ---- */
-.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100vh - 109px),760px);background:#fff;border-bottom:1px solid var(--rule)}
+.portada{background:#f2f2f0;padding:clamp(22px,3vw,40px) max(3vw,14px) clamp(52px,5vw,70px);border-bottom:1px solid var(--rule)}
+/* globo de diálogo de cómic: rectángulo apenas redondeado, borde de tinta, sombra leve y colita abajo a la izquierda */
+.globo{position:relative;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100vh - 200px),700px);background:#fff;border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 16px 34px -14px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.06)}
+.globo:before,.globo:after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.globo:before{left:clamp(48px,7%,96px);bottom:-36px;border-width:36px 0 0 40px;border-color:var(--ink) transparent transparent transparent;filter:drop-shadow(0 8px 6px rgba(0,0,0,.12))}
+.globo:after{left:calc(clamp(48px,7%,96px) + 2.5px);bottom:-29px;border-width:31px 0 0 33.5px;border-color:#fff transparent transparent transparent}
 .portada-txt{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:clamp(40px,6vw,80px) max(4vw,20px)}
 .portada-txt>*{width:min(100%,560px)}
 .portada .kick{margin-bottom:22px}
@@ -157,13 +162,13 @@ h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:M
 .t-big{display:block;font:800 clamp(56px,19cqi,124px)/.86 'Roboto Condensed','Arial Narrow',Roboto,sans-serif;text-transform:uppercase;letter-spacing:-.045em;margin:.04em 0 .1em}
 .t-a{color:var(--lg)}.t-b{color:#d6453d}
 .portada .lede{margin-top:30px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink2)}
-.portada-fig{position:relative;overflow:hidden;background:#fff}
+.portada-fig{position:relative;overflow:hidden;background:#fff;border-radius:0 10px 10px 0}
 .portada-fig img{position:absolute;left:6%;right:6%;bottom:0;width:88%;height:88%;object-fit:contain;object-position:50% 100%;opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .portada-fig img.on{opacity:1;transform:none}
 .marca{position:absolute;z-index:2;top:clamp(18px,3vw,40px);right:clamp(18px,3vw,44px);margin:0;font:900 clamp(40px,4.4vw,64px)/.9 Merriweather,Georgia,serif;letter-spacing:-.04em;color:var(--ink)}
 .marca small{display:block;font:400 15px/1 Roboto,sans-serif;letter-spacing:.04em;margin:0 0 4px .2em}
 .marca i{font-style:normal;font-weight:400;color:var(--lg);margin:0 -.06em}
-@media(max-width:900px){.portada{grid-template-columns:1fr;min-height:0}.portada-fig{height:min(96vw,460px);border-top:1px solid var(--rule)}.portada-txt{padding-bottom:36px}}
+@media(max-width:900px){.globo{grid-template-columns:1fr;min-height:0}.portada-fig{height:min(96vw,460px);border-radius:0 0 10px 10px}.portada-txt{padding-bottom:20px}}
 /* ---- Scroll reveal ---- */
 .js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
@@ -205,6 +210,7 @@ h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:M
 </header>
 
 <section class="portada">
+ <div class="globo">
   <div class="portada-txt">
     <p class="kick rv"><b>Anuario 2026</b> · según quienes comentamos</p>
     <h1 class="tit">
@@ -224,6 +230,7 @@ h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:M
     <img src="img/portada/hinchas.webp" alt="Una familia de hinchas con camisetas de la Selección en el Mundial" loading="lazy">
     <img src="img/portada/inundacion.webp" alt="Un vecino rescata sus cosas en una calle inundada" loading="lazy">
   </div>
+ </div>
 </section>
 
 <section class="band rule intro">
