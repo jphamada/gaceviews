@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para qué nos sirvió lo que leímos este año | LA GACETA</title>
+<meta name="description" content="Qué buscamos en LA GACETA en 2026: las notas que más leímos, según si nos sirvieron para saber, entender, sentir o resolver algo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Roboto+Condensed:wght@800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* =====================================================================
+   ESPECIAL LA GACETA · plantilla base
+   Secciones: 1 Identidad · 2 Base · 3 Barra del diario · 4 Portada-globo
+   5 Introducción · 6 Bloques · 7 Carrusel · 8 Gráficos · 9 Citas
+   10 Pie · 11 Scroll reveal · 12 Responsive
+   ===================================================================== */
+
+/* ---- 1 · Identidad: colores de LA GACETA y de las series de datos ---- */
+:root{color-scheme:light;
+  --lg:#0070d7;      /* azul LA GACETA: acentos, números, filetes */
+  --lgy:#f2cb40;     /* amarillo del botón Suscribite */
+  --rojo:#d6453d;    /* segunda palabra destacada del título */
+  --ink:#212529;--ink2:#666;--rule:#dbdbdb;--bg:#fff;--tint:#f5f4f1;--soft:#c9c9c9;
+  /* series de los gráficos (en este orden de preferencia) */
+  --s1:#d6453d;--s2:#f2a600;--s3:#6a4ce2;--s4:#00a36e;--s5:#257de0;--s6:#b3b3b3}
+
+/* ---- 2 · Base ---- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Roboto,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:Merriweather,Georgia,serif;margin:0;text-wrap:balance}
+h3{font-size:21px;font-weight:700;line-height:1.2;margin-bottom:8px}
+p{margin:0 0 14px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.rule{border-top:1px solid var(--rule)}.tint{background:var(--tint)}
+.muted{color:var(--ink2)}
+a:focus-visible,[data-tip]:focus-visible{outline:2px solid var(--lg);outline-offset:3px;border-radius:3px}
+
+/* ---- 3 · Barra del diario (logo, Secciones, Suscribite, menú del especial) ---- */
+.lg-top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule)}
+.lg-bar{max-width:1280px;margin:0 auto;height:64px;padding:0 max(3vw,14px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.lg-sec{display:flex;align-items:center;gap:10px;color:var(--lg);font:700 12px/1 Roboto,sans-serif;text-transform:uppercase;text-decoration:none;justify-self:start}
+.lg-ham{display:grid;gap:4px;width:18px}.lg-ham i{display:block;height:2px;background:var(--lg);border-radius:1px}
+.lg-logo img{display:block;height:auto;width:clamp(150px,16vw,205px)}
+.lg-btn{justify-self:end;background:var(--lgy);color:#000;font:700 12px/1 Roboto,sans-serif;text-transform:uppercase;text-decoration:none;border-radius:30px;padding:11px 24px}
+.lg-btn:hover{filter:brightness(.95)}
+.lg-nav{display:flex;justify-content:center;align-items:center;gap:6px 22px;height:44px;border-top:1px solid var(--rule);font:400 15px/1 Roboto,sans-serif;overflow-x:auto;white-space:nowrap;padding:0 14px;scrollbar-width:none}
+.lg-nav>*{flex:none}.lg-nav a{color:#000;text-decoration:none}.lg-nav a:hover{color:var(--lg)}
+.lg-tag{font-weight:700;font-size:12px;text-transform:uppercase;color:#fff;background:var(--lg);border-radius:3px;padding:5px 8px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--lg);transform-origin:0 50%;transform:scaleX(0);z-index:1}
+.lg-sec:focus-visible,.lg-logo:focus-visible,.lg-btn:focus-visible,.lg-nav a:focus-visible{outline:2px solid var(--lg);outline-offset:3px;border-radius:3px}
+
+/* ---- 4 · Portada: globo de diálogo con título partido + slider de figuras recortadas ---- */
+.portada{background:#f2f2f0;padding:clamp(22px,3vw,40px) max(3vw,14px) clamp(52px,5vw,70px);border-bottom:1px solid var(--rule)}
+.globo{position:relative;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(calc(100vh - 200px),700px);background:#fff;border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 16px 34px -14px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.06)}
+.globo:before,.globo:after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.globo:before{left:clamp(48px,7%,96px);bottom:-36px;border-width:36px 0 0 40px;border-color:var(--ink) transparent transparent transparent;filter:drop-shadow(0 8px 6px rgba(0,0,0,.12))}
+.globo:after{left:calc(clamp(48px,7%,96px) + 2.5px);bottom:-29px;border-width:31px 0 0 33.5px;border-color:#fff transparent transparent transparent}
+.portada-txt{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:clamp(40px,6vw,80px) max(4vw,20px)}
+.portada-txt>*{width:min(100%,560px)}
+.kick{font:700 14px/1.2 Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 22px}
+.kick b{color:var(--lg)}
+.tit{display:flex;flex-direction:column;align-items:flex-start;margin:0;border-top:1px solid var(--rule);padding-top:28px}
+.t-s{display:block;font:400 clamp(22px,6.4cqi,36px)/1.15 Merriweather,Georgia,serif;letter-spacing:-.01em;color:var(--ink)}
+.t-big{display:block;font:800 clamp(56px,19cqi,124px)/.86 'Roboto Condensed','Arial Narrow',Roboto,sans-serif;text-transform:uppercase;letter-spacing:-.045em;margin:.04em 0 .1em}
+.t-a{color:var(--lg)}.t-b{color:var(--rojo)}
+.portada .lede{margin-top:30px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink2)}
+.portada-fig{position:relative;overflow:hidden;background:#fff;border-radius:0 10px 10px 0}
+.portada-fig img{position:absolute;left:6%;right:6%;bottom:0;width:88%;height:88%;object-fit:contain;object-position:50% 100%;opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.portada-fig img.on{opacity:1;transform:none}
+
+/* ---- 5 · Introducción: entrada, explicación, cifras y sumario ---- */
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 64px}
+.open{font:700 clamp(20px,2.1vw,26px)/1.5 Merriweather,Georgia,serif;margin:0}
+.open:first-letter{float:left;font-size:3.1em;line-height:.82;padding:.06em .08em 0 0;font-weight:900;color:var(--lg)}
+.expl p{max-width:34em}
+.figs4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px 32px;margin:48px 0 0}
+.fig b{display:block;font:900 clamp(30px,3.4vw,44px)/1 Merriweather,Georgia,serif;letter-spacing:-.01em}
+.fig span{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:var(--ink2)}
+.toc{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:0 24px;margin-top:56px}
+.toc a{color:inherit;text-decoration:none;border-top:3px solid var(--lg);padding:12px 0 4px;display:block}
+.toc small{font-size:14px;color:var(--ink2);display:block}
+.toc b{font:700 19px/1.3 Merriweather,Georgia,serif;display:block;margin:2px 0 6px}
+.toc a:hover b{color:var(--lg)}
+
+/* ---- 6 · Bloques: número, título, foto, bajada y textos ---- */
+.num{font:900 clamp(56px,8vw,104px)/.8 Merriweather,Georgia,serif;letter-spacing:-.03em;color:var(--lg);display:block;margin-bottom:10px}
+.blk h2{font-size:clamp(30px,4.4vw,54px);line-height:1.12;font-weight:900;letter-spacing:-.01em;max-width:14em;margin-bottom:28px}
+.photo-wrap{padding:0 max(5vw,16px)}
+.photo{margin:0 auto 40px;max-width:1180px;overflow:hidden;border-radius:4px;aspect-ratio:2000/857;background:var(--soft)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.blk .lede{font-size:clamp(20px,2vw,25px);line-height:1.4;max-width:34em;font-weight:500;margin:0}
+.txt{max-width:38em;font-size:18px;line-height:1.6}
+.txt.next{font-weight:700;margin-top:28px}
+.txt.next:before{content:"";display:inline-block;width:28px;height:3px;background:var(--lg);vertical-align:.3em;margin-right:10px}
+.txt.close{border-left:3px solid var(--lg);padding-left:18px;margin-top:32px}
+
+/* ---- 7 · Carrusel a ancho completo con duotono (autoplay 3 s) ---- */
+.reel{width:calc(100vw - var(--sb,0px));margin:56px 0 44px calc(50% - 50vw + var(--sb,0px) / 2);position:relative;background:#111;color:#fff;overflow:hidden}
+.reel-stage{position:relative;aspect-ratio:21/7;min-height:300px}
+.reel-slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease,visibility 0s .8s;visibility:hidden}
+.reel-slide.on{opacity:1;visibility:visible;z-index:1;transition:opacity .8s ease}
+.reel-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.95);transform:scale(1.02)}
+.reel-slide.on img{animation:kb 3.8s linear forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.07)}}
+.reel-slide:before{content:"";position:absolute;inset:0;z-index:1;background:var(--tinte,#d6453d);mix-blend-mode:multiply;opacity:.78}
+.reel-slide:after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(rgba(0,0,0,.28) 1px,transparent 1.4px) 0 0/4px 4px,linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 62%)}
+.reel--rojo{--tinte:#d6453d}.reel--azul{--tinte:#257de0}.reel--ambar{--tinte:#d9822b}.reel--verde{--tinte:#00a36e}.reel--violeta{--tinte:#6a4ce2}
+.reel-cap{position:absolute;z-index:2;left:max(5vw,16px);bottom:clamp(22px,4vw,48px);max-width:min(30em,70%)}
+.reel-cap small{display:block;font:700 13px/1.2 Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+.reel-cap b{display:block;font:900 clamp(24px,3.6vw,48px)/1.1 Merriweather,Georgia,serif;letter-spacing:-.01em}
+.reel-cap span{display:block;font:500 clamp(16px,1.5vw,20px)/1.35 Roboto,sans-serif;margin-top:10px}
+.reel-head{position:absolute;z-index:3;top:clamp(18px,2.6vw,30px);left:max(5vw,16px);right:max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:16px;font:700 13px/1.2 Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.reel-head .cred{display:block;margin-top:6px;font-weight:500;letter-spacing:.04em;text-transform:none;font-size:15px;opacity:.9}
+.reel-nav{display:flex;gap:8px}
+.reel-nav button{all:unset;cursor:pointer;width:38px;height:38px;border:1px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center;font:500 18px/1 Roboto,sans-serif;transition:background .2s}
+.reel-nav button:hover{background:rgba(255,255,255,.18)}
+.reel-nav button:focus-visible,.reel-dots button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.reel-dots{position:absolute;z-index:3;right:max(5vw,16px);bottom:clamp(22px,4vw,48px);display:flex;gap:6px;width:min(300px,36%)}
+.reel-dots button{all:unset;cursor:pointer;flex:1;height:18px;position:relative}
+.reel-dots button:before,.reel-dots i{content:"";position:absolute;left:0;right:0;top:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+.reel-dots i{background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.reel-dots .done i{transform:scaleX(1)}
+.reel-dots .on i{animation:fill var(--t,3s) linear forwards}
+.reel.paused .reel-dots .on i{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+
+/* ---- 8 · Gráficos (HTML + CSS; el marcado lo genera scripts/graficos.py) ---- */
+.chart{margin:44px 0 30px;padding:26px 0 0;border-top:1px solid var(--rule)}
+.chart>.muted{font-size:15px;margin:0 0 6px;max-width:46em}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 16px;font-size:14.5px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* columnas apiladas al 100% */
+.cols{display:grid;grid-template-columns:repeat(var(--n,12),1fr);gap:8px;height:340px}
+.col{display:flex;flex-direction:column-reverse;gap:2px}.col i{display:block;border-radius:2px}.col i:last-child{border-radius:4px 4px 2px 2px}
+.cols:hover .col:not(:hover){opacity:.5}
+.mlab,.ev{display:grid;grid-template-columns:repeat(var(--n,12),1fr);gap:8px;text-align:center}
+.mlab{font-weight:600;font-size:15px;margin-top:8px}.ev{font-size:13px;line-height:1.3;color:var(--ink2);margin-top:2px}
+/* barras horizontales */
+.rows{display:grid;gap:10px;margin-top:6px}
+.row{display:grid;grid-template-columns:12.5em 1fr 3.6em;gap:12px;align-items:center;font-size:15px;line-height:1.25}
+.bar{height:16px;border-radius:0 4px 4px 0}.val{text-align:right;font-variant-numeric:tabular-nums}
+/* comparación: barras apiladas horizontales */
+.comp{display:grid;gap:16px}
+.cr{display:grid;grid-template-columns:260px 1fr;gap:20px;align-items:start}
+.cl b{display:block;font-weight:600;line-height:1.3}.cl span{font-size:14px;color:var(--ink2)}
+.stk{display:flex;gap:2px}.sg i{display:block;height:24px}.sg:first-child i{border-radius:4px 0 0 4px}.sg:last-child i{border-radius:0 4px 4px 0}
+.sg b{display:block;font-size:14px;font-weight:500;margin-top:3px;font-variant-numeric:tabular-nums}
+/* serie diaria */
+.days{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;height:190px;margin-top:14px;border-bottom:1px solid var(--soft)}
+.dy{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:190px;padding-top:24px}
+.dy i{display:block;width:100%;max-width:26px;background:var(--soft);border-radius:3px 3px 0 0;flex:none}
+.dy.on i{background:var(--ink)}.dy:hover i{background:var(--ink2)}
+.dy em{font:600 13px/20px Roboto,sans-serif;font-style:normal;flex:none}
+.dax{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink2);margin-top:6px}
+.marks{columns:2;column-gap:56px;padding-left:20px;margin:18px 0 0;font-size:15.5px}.marks li{break-inside:avoid;margin-bottom:6px;padding-left:4px}
+/* tooltip */
+#tip{position:fixed;z-index:30;pointer-events:none;background:#fff;border:1px solid var(--rule);box-shadow:0 6px 20px rgba(0,0,0,.16);border-radius:8px;padding:10px 13px;font-size:14px;width:max-content;max-width:min(290px,92vw)}
+#tip b{display:block}#tip div{display:flex;justify-content:space-between;gap:16px}
+#tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}#tip[hidden]{display:none}
+
+/* ---- 9 · Citas textuales de lectores (o de fuentes) ---- */
+.citas{margin-top:52px;padding-top:28px;border-top:1px solid var(--rule)}
+.quotes{columns:3 290px;column-gap:36px;margin:22px 0 10px}
+.qt{break-inside:avoid;margin:0 0 30px;padding-top:12px;border-top:2px solid var(--lg)}
+.qt blockquote{margin:0;font:italic 400 19px/1.5 Merriweather,Georgia,serif}
+.qt blockquote:before{content:"“"}.qt blockquote:after{content:"”"}
+.qt figcaption{font-size:13.5px;line-height:1.4;color:var(--ink2);margin-top:8px}
+
+/* ---- 10 · Pie ---- */
+.foot{background:#f4f4f4;font-size:15px;color:var(--ink2)}.foot p{max-width:46em}
+.lg-flogo img{display:block;width:160px;height:auto;margin-bottom:18px}
+
+/* ---- 11 · Scroll reveal ---- */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .photo.rv{transform:none;opacity:0;transition:opacity 1.2s ease}.js .photo.rv.in{opacity:1}
+.js .photo img{transform:scale(1.12);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}.js .photo.in img{transform:scale(1)}
+.js .chart .col{transform:scaleY(0);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),opacity .2s}.js .chart.in .col{transform:none}
+.js .chart .dy i{transform:scaleY(0);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}.js .chart.in .dy i{transform:none}
+.js .chart .dy em{opacity:0;transition:opacity .5s 1.2s}.js .chart.in .dy em{opacity:1}
+.js .chart .bar{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}.js .chart.in .bar{transform:none}
+.js .chart .stk{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1) var(--d,0s)}.js .chart.in .stk{clip-path:inset(-8px -8px -8px -8px)}
+
+/* ---- 12 · Responsive y movimiento reducido ---- */
+@media(max-width:900px){
+  .globo{grid-template-columns:1fr;min-height:0}.portada-fig{height:min(96vw,460px);border-radius:0 0 10px 10px}
+  .portada-txt{padding:34px 30px 20px 24px}.t-big{font-size:17cqi}
+  .intro .wrap{grid-template-columns:1fr}.toc{grid-template-columns:1fr 1fr;gap:24px}.ev{display:none}}
+@media(max-width:700px){
+  .lg-bar{height:54px}.lg-sec-t{display:none}.lg-btn{padding:9px 14px;font-size:11px}.lg-nav{justify-content:flex-start;height:40px;font-size:14px}html{scroll-padding-top:104px}
+  .photo-wrap{padding:0;margin:0 calc(-1 * max(5vw,16px))}.photo{border-radius:0}
+  .reel-stage{aspect-ratio:4/3}.reel-cap{max-width:none;right:max(5vw,16px);bottom:56px}.reel-dots{left:max(5vw,16px);right:max(5vw,16px);bottom:22px;width:auto}
+  .reel-slide:after{background:radial-gradient(rgba(0,0,0,.28) 1px,transparent 1.4px) 0 0/4px 4px,linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.2) 60%,rgba(0,0,0,0) 80%)}}
+@media(max-width:600px){
+  .toc{grid-template-columns:1fr}.txt{font-size:17px}.photo{margin-bottom:28px}.figs4{grid-template-columns:1fr 1fr}
+  .cr{grid-template-columns:1fr;gap:6px}.cols,.mlab{gap:3px}.mlab{font-size:12px}.cols{height:280px}
+  .row{grid-template-columns:8.5em 1fr 3.4em;font-size:14px}.marks{columns:1}.days{gap:1px}.dy em{font-size:11px}.sg b{font-size:12px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.reel-slide.on img{animation:none}
+  .js .rv{transform:none;transition:opacity .8s ease}
+  .js .photo img,.js .chart .col,.js .chart .dy i,.js .chart .bar,.js .chart .stk,.js .chart .dy em{opacity:1;transform:none;clip-path:none;transition:none}}
+
+/* ---- Agregados del especial ---- */
+.blk .kick{margin:0 0 12px}
+.blk h2{margin-bottom:22px}.blk .lede{margin-bottom:8px}
+/* Portada: título + grilla de 100 cuadros */
+.portada.pg{background:#fff;padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.pg-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px clamp(40px,6vw,96px);align-items:center}
+.pg .portada-txt{padding:0}
+.pg .t-b{color:var(--s4)}  /* «LEÍMOS» en verde */
+.pg-fig{margin:0;width:100%;max-width:500px;justify-self:end}
+.grilla{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.55vw,7px);aspect-ratio:1}
+.grilla i{display:block;border-radius:3px}
+.js .grilla i{transform:scale(0);transition:transform .45s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .grilla.in i{transform:none}
+.pg-ley{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:16px;line-height:1.3}
+.pg-ley i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.pg-ley b{font:900 19px/1 Merriweather,Georgia,serif;margin-right:4px}
+.pg-nota{margin:14px 0 0;font-size:14px;color:var(--ink2)}
+@media(max-width:900px){.pg-in{grid-template-columns:1fr}.pg-fig{justify-self:start;max-width:440px}}
+@media(prefers-reduced-motion:reduce){.js .grilla i{transform:none;transition:none}}
+/* Identidad de color de cada bloque: --acc (relleno) y --acc-t (texto) */
+.blk{border-top:6px solid var(--acc)}
+.blk .num{color:var(--acc)}.blk .kick{color:var(--acc-t)}
+.blk .txt.next:before{background:var(--acc)}.blk .txt.close{border-left-color:var(--acc)}
+.blk .chart{border-top:2px solid var(--acc)}.blk .qt{border-top-color:var(--acc)}
+.toc a{border-top-color:var(--acc)}.toc a:hover b{color:var(--acc-t)}
+.lg-nav a{box-shadow:inset 0 -3px 0 var(--acc);padding:4px 0}.lg-nav a:hover{color:var(--acc-t)}
+.reel--amarillo{--tinte:#f2a600}
+/* Diapositiva con el texto a la derecha (solo en pantallas anchas) */
+@media(min-width:701px){.reel-slide.cap-der .reel-cap{left:auto;right:max(5vw,16px);text-align:right}
+  .reel-slide.cap-der:after{background:radial-gradient(rgba(0,0,0,.28) 1px,transparent 1.4px) 0 0/4px 4px,linear-gradient(270deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,0) 62%)}}
+/* Enlace "Leer nota" en el carrusel */
+.reel-cap a.reel-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:9px 16px;border:1.5px solid #fff;border-radius:30px;color:#fff;text-decoration:none;font:700 13px/1 Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s}
+.reel-cap a.reel-link:hover,.reel-cap a.reel-link:focus-visible{background:#fff;color:var(--ink);outline:none}
+.reel-cap span.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+/* Titulares destacados (citas sin comillas) */
+.qt.tl blockquote{font:700 18px/1.4 Merriweather,Georgia,serif}
+.qt.tl blockquote:before,.qt.tl blockquote:after{content:none}
+.figs-intro{margin:0;align-content:start;gap:26px 28px}.figs-intro .fig b{font-size:clamp(28px,2.4vw,34px)}.intro .toc{grid-column:1/-1}
+</style>
+</head>
+<body>
+<!-- ============ BARRA DEL DIARIO ============ -->
+<header class="lg-top">
+  <div class="lg-bar">
+    <a class="lg-sec" href="https://www.lagaceta.com.ar/"><span class="lg-ham" aria-hidden="true"><i></i><i></i><i></i></span><span class="lg-sec-t">Secciones</span></a>
+    <a class="lg-logo" href="https://www.lagaceta.com.ar/" aria-label="LA GACETA, ir a la portada"><img src="img/lagaceta-logo.svg" alt="LA GACETA" width="205" height="22"></a>
+    <a class="lg-btn" href="https://www.lagaceta.com.ar/">Suscribite</a>
+  </div>
+  <nav class="lg-nav" aria-label="Las historias del especial">
+    <span class="lg-tag">Anuario 2026</span><a href="#enterarnos" style="--acc:var(--s5);--acc-t:#0070d7">Enterarnos</a><a href="#entender" style="--acc:var(--s3);--acc-t:#5a3fd0">Entender</a><a href="#sentir" style="--acc:var(--s2);--acc-t:#8a5c00">Sentir</a><a href="#resolver" style="--acc:var(--s4);--acc-t:#00805a">Resolver</a>
+  </nav>
+  <div class="prog" aria-hidden="true"></div>
+</header>
+
+<!-- ============ PORTADA ============ -->
+<section class="portada pg">
+ <div class="pg-in">
+  <div class="portada-txt">
+    <p class="kick rv"><b>Anuario 2026</b> · Lo que buscamos en LA GACETA</p>
+    <h1 class="tit">
+      <span class="t-s rv">Para qué nos</span>
+      <span class="t-big t-a rv">sirvió</span>
+      <span class="t-s rv">lo que</span>
+      <span class="t-big t-b rv">leímos</span>
+      <span class="t-s rv">este año en LA GACETA</span>
+    </h1>
+  </div>
+  <figure class="pg-fig">
+    <div class="grilla rv" role="img" aria-label="De cada 100 notas que más leímos: 63% para enterarnos, 26% para entender, 9% para sentir, 2,5% para resolver algo"><i style="background:var(--s5);--d:0.000s"></i><i style="background:var(--s5);--d:0.012s"></i><i style="background:var(--s5);--d:0.024s"></i><i style="background:var(--s5);--d:0.036s"></i><i style="background:var(--s5);--d:0.048s"></i><i style="background:var(--s5);--d:0.060s"></i><i style="background:var(--s5);--d:0.072s"></i><i style="background:var(--s5);--d:0.084s"></i><i style="background:var(--s5);--d:0.096s"></i><i style="background:var(--s5);--d:0.108s"></i><i style="background:var(--s5);--d:0.120s"></i><i style="background:var(--s5);--d:0.132s"></i><i style="background:var(--s5);--d:0.144s"></i><i style="background:var(--s5);--d:0.156s"></i><i style="background:var(--s5);--d:0.168s"></i><i style="background:var(--s5);--d:0.180s"></i><i style="background:var(--s5);--d:0.192s"></i><i style="background:var(--s5);--d:0.204s"></i><i style="background:var(--s5);--d:0.216s"></i><i style="background:var(--s5);--d:0.228s"></i><i style="background:var(--s5);--d:0.240s"></i><i style="background:var(--s5);--d:0.252s"></i><i style="background:var(--s5);--d:0.264s"></i><i style="background:var(--s5);--d:0.276s"></i><i style="background:var(--s5);--d:0.288s"></i><i style="background:var(--s5);--d:0.300s"></i><i style="background:var(--s5);--d:0.312s"></i><i style="background:var(--s5);--d:0.324s"></i><i style="background:var(--s5);--d:0.336s"></i><i style="background:var(--s5);--d:0.348s"></i><i style="background:var(--s5);--d:0.360s"></i><i style="background:var(--s5);--d:0.372s"></i><i style="background:var(--s5);--d:0.384s"></i><i style="background:var(--s5);--d:0.396s"></i><i style="background:var(--s5);--d:0.408s"></i><i style="background:var(--s5);--d:0.420s"></i><i style="background:var(--s5);--d:0.432s"></i><i style="background:var(--s5);--d:0.444s"></i><i style="background:var(--s5);--d:0.456s"></i><i style="background:var(--s5);--d:0.468s"></i><i style="background:var(--s5);--d:0.480s"></i><i style="background:var(--s5);--d:0.492s"></i><i style="background:var(--s5);--d:0.504s"></i><i style="background:var(--s5);--d:0.516s"></i><i style="background:var(--s5);--d:0.528s"></i><i style="background:var(--s5);--d:0.540s"></i><i style="background:var(--s5);--d:0.552s"></i><i style="background:var(--s5);--d:0.564s"></i><i style="background:var(--s5);--d:0.576s"></i><i style="background:var(--s5);--d:0.588s"></i><i style="background:var(--s5);--d:0.600s"></i><i style="background:var(--s5);--d:0.612s"></i><i style="background:var(--s5);--d:0.624s"></i><i style="background:var(--s5);--d:0.636s"></i><i style="background:var(--s5);--d:0.648s"></i><i style="background:var(--s5);--d:0.660s"></i><i style="background:var(--s5);--d:0.672s"></i><i style="background:var(--s5);--d:0.684s"></i><i style="background:var(--s5);--d:0.696s"></i><i style="background:var(--s5);--d:0.708s"></i><i style="background:var(--s5);--d:0.720s"></i><i style="background:var(--s5);--d:0.732s"></i><i style="background:var(--s5);--d:0.744s"></i><i style="background:var(--s3);--d:0.756s"></i><i style="background:var(--s3);--d:0.768s"></i><i style="background:var(--s3);--d:0.780s"></i><i style="background:var(--s3);--d:0.792s"></i><i style="background:var(--s3);--d:0.804s"></i><i style="background:var(--s3);--d:0.816s"></i><i style="background:var(--s3);--d:0.828s"></i><i style="background:var(--s3);--d:0.840s"></i><i style="background:var(--s3);--d:0.852s"></i><i style="background:var(--s3);--d:0.864s"></i><i style="background:var(--s3);--d:0.876s"></i><i style="background:var(--s3);--d:0.888s"></i><i style="background:var(--s3);--d:0.900s"></i><i style="background:var(--s3);--d:0.912s"></i><i style="background:var(--s3);--d:0.924s"></i><i style="background:var(--s3);--d:0.936s"></i><i style="background:var(--s3);--d:0.948s"></i><i style="background:var(--s3);--d:0.960s"></i><i style="background:var(--s3);--d:0.972s"></i><i style="background:var(--s3);--d:0.984s"></i><i style="background:var(--s3);--d:0.996s"></i><i style="background:var(--s3);--d:1.008s"></i><i style="background:var(--s3);--d:1.020s"></i><i style="background:var(--s3);--d:1.032s"></i><i style="background:var(--s3);--d:1.044s"></i><i style="background:var(--s3);--d:1.056s"></i><i style="background:var(--s2);--d:1.068s"></i><i style="background:var(--s2);--d:1.080s"></i><i style="background:var(--s2);--d:1.092s"></i><i style="background:var(--s2);--d:1.104s"></i><i style="background:var(--s2);--d:1.116s"></i><i style="background:var(--s2);--d:1.128s"></i><i style="background:var(--s2);--d:1.140s"></i><i style="background:var(--s2);--d:1.152s"></i><i style="background:var(--s2);--d:1.164s"></i><i style="background:var(--s4);--d:1.176s"></i><i style="background:var(--s4);--d:1.188s"></i></div>
+    <figcaption>
+      <ul class="pg-ley rv"><li><i style="background:var(--s5)"></i><b>63%</b> para enterarnos</li><li><i style="background:var(--s3)"></i><b>26%</b> para entender</li><li><i style="background:var(--s2)"></i><b>9%</b> para sentir</li><li><i style="background:var(--s4)"></i><b>2,5%</b> para resolver algo</li></ul>
+    </figcaption>
+  </figure>
+ </div>
+</section>
+
+<!-- ============ INTRODUCCIÓN ============ -->
+<section class="band rule intro">
+  <div class="wrap">
+    <p class="open rv">Este año abrimos LA GACETA, sobre todo, para enterarnos. Pero no fue lo único que le pedimos: también quisimos entender qué había detrás de cada noticia, emocionarnos con historias cercanas y resolver problemas del día a día. Lo que elegimos leer cuenta para qué nos sirvió.</p>
+    <div class="expl">
+      <div class="figs4 figs-intro"><div class="fig rv"><b>3.000</b><span>notas más leídas y mejor valoradas de enero a noviembre</span></div><div class="fig rv"><b>5,5 millones</b><span>de vistas sumaron entre todas</span></div><div class="fig rv"><b>6 de cada 10</b><span>las abrimos para enterarnos de algo</span></div><div class="fig rv"><b>1 de cada 40</b><span>nos ayudó a resolver un problema concreto</span></div></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="toc rv" style="--n:4" aria-label="Las historias del especial"><a href="#enterarnos" style="--acc:var(--s5);--acc-t:#0070d7"><small>01</small><b>Para enterarnos</b></a><a href="#entender" style="--acc:var(--s3);--acc-t:#5a3fd0"><small>02</small><b>Para entender</b></a><a href="#sentir" style="--acc:var(--s2);--acc-t:#8a5c00"><small>03</small><b>Para sentir</b></a><a href="#resolver" style="--acc:var(--s4);--acc-t:#00805a"><small>04</small><b>Para resolver</b></a></nav>
+  </div>
+</section>
+
+<!-- ============ BLOQUE 01 ============ -->
+<section class="band rule blk tint" id="enterarnos" style="--acc:var(--s5);--acc-t:#0070d7">
+  <div class="wrap">
+    <span class="num rv" aria-hidden="true">01</span>
+    <p class="kick rv">Actualizame y Manteneme al tanto</p>
+    <h2 class="rv">Primero, quisimos saber qué pasó</h2>
+    <!-- [Foto de cabecera del bloque 01: .photo-wrap > figure.photo, 2000×857] -->
+    <p class="lede rv">Seis de cada diez notas que más leímos nos sirvieron para una sola cosa: enterarnos. Accidentes, crímenes, temporales, partidos y decisiones de gobierno se llevaron casi dos tercios de las vistas del año.</p>
+    <div class="chart rv">
+<h3>Para qué leímos, mes por mes</h3>
+<p class="muted">Porcentaje de las notas de cada mes según la gran pregunta a la que respondieron. Pasá el cursor o tocá una columna para ver el detalle.</p>
+<div class="legend"><span><i style="background:var(--s5)"></i>Saber</span><span><i style="background:var(--s3)"></i>Comprender</span><span><i style="background:var(--s2)"></i>Sentir</span><span><i style="background:var(--s4)"></i>Hacer</span></div><div class="cols" style="--n:11"><div class="col" tabindex="0" role="img" aria-label="Enero" data-tip="Enero|s5:Saber:62,0%|s3:Comprender:26,3%|s2:Sentir:7,2%|s4:Hacer:4,4%"><i style="flex:62.050 0 0;background:var(--s5)"></i><i style="flex:26.316 0 0;background:var(--s3)"></i><i style="flex:7.202 0 0;background:var(--s2)"></i><i style="flex:4.432 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Febrero" data-tip="Febrero|s5:Saber:66,1%|s3:Comprender:24,9%|s2:Sentir:6,3%|s4:Hacer:2,6%"><i style="flex:66.138 0 0;background:var(--s5)"></i><i style="flex:24.868 0 0;background:var(--s3)"></i><i style="flex:6.349 0 0;background:var(--s2)"></i><i style="flex:2.646 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Marzo" data-tip="Marzo|s5:Saber:64,9%|s3:Comprender:24,9%|s2:Sentir:8,3%|s4:Hacer:2,0%"><i style="flex:64.857 0 0;background:var(--s5)"></i><i style="flex:24.857 0 0;background:var(--s3)"></i><i style="flex:8.286 0 0;background:var(--s2)"></i><i style="flex:2.000 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Abril" data-tip="Abril|s5:Saber:58,9%|s3:Comprender:27,0%|s2:Sentir:12,5%|s4:Hacer:1,6%"><i style="flex:58.882 0 0;background:var(--s5)"></i><i style="flex:26.974 0 0;background:var(--s3)"></i><i style="flex:12.500 0 0;background:var(--s2)"></i><i style="flex:1.645 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Mayo" data-tip="Mayo|s5:Saber:59,4%|s3:Comprender:27,4%|s2:Sentir:10,3%|s4:Hacer:2,8%"><i style="flex:59.431 0 0;background:var(--s5)"></i><i style="flex:27.402 0 0;background:var(--s3)"></i><i style="flex:10.320 0 0;background:var(--s2)"></i><i style="flex:2.847 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Junio" data-tip="Junio|s5:Saber:63,2%|s3:Comprender:26,9%|s2:Sentir:7,6%|s4:Hacer:2,2%"><i style="flex:63.229 0 0;background:var(--s5)"></i><i style="flex:26.906 0 0;background:var(--s3)"></i><i style="flex:7.623 0 0;background:var(--s2)"></i><i style="flex:2.242 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Julio" data-tip="Julio|s5:Saber:60,1%|s3:Comprender:29,3%|s2:Sentir:7,6%|s4:Hacer:3,0%"><i style="flex:60.101 0 0;background:var(--s5)"></i><i style="flex:29.293 0 0;background:var(--s3)"></i><i style="flex:7.576 0 0;background:var(--s2)"></i><i style="flex:3.030 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Agosto" data-tip="Agosto|s5:Saber:63,6%|s3:Comprender:24,3%|s2:Sentir:11,2%|s4:Hacer:1,0%"><i style="flex:63.592 0 0;background:var(--s5)"></i><i style="flex:24.272 0 0;background:var(--s3)"></i><i style="flex:11.165 0 0;background:var(--s2)"></i><i style="flex:0.971 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Septiembre" data-tip="Septiembre|s5:Saber:61,4%|s3:Comprender:22,9%|s2:Sentir:12,7%|s4:Hacer:3,0%"><i style="flex:61.446 0 0;background:var(--s5)"></i><i style="flex:22.892 0 0;background:var(--s3)"></i><i style="flex:12.651 0 0;background:var(--s2)"></i><i style="flex:3.012 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Octubre" data-tip="Octubre|s5:Saber:61,6%|s3:Comprender:29,9%|s2:Sentir:7,3%|s4:Hacer:1,1%"><i style="flex:61.582 0 0;background:var(--s5)"></i><i style="flex:29.944 0 0;background:var(--s3)"></i><i style="flex:7.345 0 0;background:var(--s2)"></i><i style="flex:1.130 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Noviembre" data-tip="Noviembre|s5:Saber:68,3%|s3:Comprender:25,0%|s2:Sentir:4,9%|s4:Hacer:1,8%"><i style="flex:68.293 0 0;background:var(--s5)"></i><i style="flex:25.000 0 0;background:var(--s3)"></i><i style="flex:4.878 0 0;background:var(--s2)"></i><i style="flex:1.829 0 0;background:var(--s4)"></i></div></div><div class="mlab" style="--n:11"><div>Ene</div><div>Feb</div><div>Mar</div><div>Abr</div><div>May</div><div>Jun</div><div>Jul</div><div>Ago</div><div>Sep</div><div>Oct</div><div>Nov</div></div><div class="ev" style="--n:11"><div>Crimen de Érika Álvarez</div><div></div><div></div><div>Temporal</div><div></div><div>Mundial</div><div></div><div></div><div></div><div></div><div></div></div>
+</div>
+    <p class="txt rv">La proporción casi no se movió: mes a mes, las notas para enterarnos estuvieron entre el 59% y el 68%. El único sacudón fue abril. El temporal nos dejó historias de dolor y las notas para sentir llegaron a una de cada ocho, el máximo del año.</p>
+    <p class="txt next rv">Pero no todo fue la noticia del día. Hubo historias que seguimos como una serie, capítulo tras capítulo. ¿Cuáles nos engancharon más?</p>
+    <div class="chart rv">
+<h3>Las historias que seguimos como una serie</h3>
+<p class="muted">Temas que más nos interesaron durante el año según el índice de calidad interno (de 0 a 100).</p>
+<div class="rows"><div class="row"><span>La pelea por el Rectorado de la UNT</span><div><div class="bar" style="width:100.00%;background:var(--s5)"></div></div><span class="val">61,0</span></div><div class="row"><span>El caso Érika Álvarez</span><div><div class="bar" style="width:99.51%;background:var(--s5)"></div></div><span class="val">60,7</span></div><div class="row"><span>La carrera hacia 2027</span><div><div class="bar" style="width:98.69%;background:var(--s5)"></div></div><span class="val">60,2</span></div><div class="row"><span>Causas judiciales en curso</span><div><div class="bar" style="width:95.08%;background:var(--s5)"></div></div><span class="val">58,0</span></div><div class="row"><span>Noticias del momento (promedio)</span><div><div class="bar" style="width:87.70%;background:var(--soft)"></div></div><span class="val">53,5</span></div><div class="row"><span>Mercado de pases y DT</span><div><div class="bar" style="width:80.33%;background:var(--s5)"></div></div><span class="val">49,0</span></div></div>
+</div>
+    <p class="txt close rv">Las sagas nos fidelizaron más que la noticia suelta. La pelea por el Rectorado de la UNT (74 notas) y el caso Érika Álvarez (69) superaron los 60 puntos; las noticias del momento promediaron 53,5. Cuando ya conocíamos la historia, volvíamos por el capítulo siguiente.</p>
+    <section class="reel reel--azul rv" aria-roledescription="carrusel" aria-label="Las notas que más abrimos para enterarnos">
+      <div class="reel-head"><span>Las notas que más abrimos para enterarnos</span>
+        <div class="reel-nav"><button type="button" data-dir="-1" aria-label="Foto anterior">‹</button><button type="button" data-dir="1" aria-label="Foto siguiente">›</button></div>
+      </div>
+      <div class="reel-stage"><figure class="reel-slide on" aria-roledescription="diapositiva" aria-label="1 de 3"><img src="img/carrusel-enterarnos/horco-molle.webp" alt="Un ciclista de espaldas avanza por un sendero de tierra entre árboles y vegetación densa en Horco Molle." style="object-position:50% 45%"><figcaption class="reel-cap"><small>7 de mayo · 11.410 vistas</small><b>El accidente en Horco Molle</b><span>«Accidente en Horco Molle: el profesor que asistió a Benjamín dio detalles de las condiciones de la bicicleta»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1135732/sociedad/accidente-horco-molle-profesor-asistio-benjamin-dio-detalles-condiciones-bicicleta.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «Accidente en Horco Molle: el profesor que asistió a Benjamín dio detalles de las condiciones de la bicicleta» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide" aria-roledescription="diapositiva" aria-label="2 de 3"><img src="img/carrusel-enterarnos/herencia.webp" alt="Fachada de ladrillo del Fuero Penal, con el cartel azul del Ministerio Público Fiscal de Tucumán." style="object-position:50% 40%" loading="lazy"><figcaption class="reel-cap"><small>4 de mayo · 10.620 vistas</small><b>Una herencia millonaria bajo sospecha</b><span>«Investigan en Tucumán presuntas falsificaciones en una herencia millonaria»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1135238/seguridad/investigan-tucuman-presuntas-falsificaciones-herencia-millonaria.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «Investigan en Tucumán presuntas falsificaciones en una herencia millonaria» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide" aria-roledescription="diapositiva" aria-label="3 de 3"><img src="img/carrusel-enterarnos/casa-jaldo.webp" alt="Casa de piedra de una planta con jardín de césped, frente a los cerros de Tafí del Valle." style="object-position:50% 55%" loading="lazy"><figcaption class="reel-cap"><small>13 de mayo · 9.975 vistas</small><b>La casa de Jaldo en Tafí</b><span>«Detalles sobre la casa que Jaldo adquirió en Tafí del Valle»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1136658/politica/detalles-sobre-casa-jaldo-adquirio-tafi-valle.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «Detalles sobre la casa que Jaldo adquirió en Tafí del Valle» (se abre en otra pestaña)</span> →</a></figcaption></figure></div>
+      <div class="reel-dots" role="group" aria-label="Elegir foto"></div>
+    </section>
+  </div>
+</section>
+<!-- ============ BLOQUE 02 ============ -->
+<section class="band rule blk" id="entender" style="--acc:var(--s3);--acc-t:#5a3fd0">
+  <div class="wrap">
+    <span class="num rv" aria-hidden="true">02</span>
+    <p class="kick rv">Explicame y dame perspectiva</p>
+    <h2 class="rv">Cuando el dato no alcanzó, quisimos entender</h2>
+    <!-- [Foto de cabecera del bloque 02: .photo-wrap > figure.photo, 2000×857] -->
+    <p class="lede rv">Una de cada cuatro notas que elegimos nos sirvió para entender. Fueron menos que las noticias, pero fueron las que más nos atraparon: las notas explicativas tuvieron el mejor índice de calidad interno del año.</p>
+    
+    
+    <p class="txt next rv">¿Y qué quisimos entender? La respuesta tiene nombre propio: el poder.</p>
+    <div class="chart rv">
+<h3>Qué quisimos entender</h3>
+<p class="muted">Índice de calidad interno promedio (0 a 100) de los temas de las notas para comprender.</p>
+<div class="rows"><div class="row"><span>Análisis político y columnas</span><div><div class="bar" style="width:100.00%;background:var(--s3)"></div></div><span class="val">70,5</span></div><div class="row"><span>Economía doméstica</span><div><div class="bar" style="width:91.21%;background:var(--s3)"></div></div><span class="val">64,3</span></div><div class="row"><span>Geopolítica, historia y cultura</span><div><div class="bar" style="width:87.66%;background:var(--s3)"></div></div><span class="val">61,8</span></div><div class="row"><span>Agua e infraestructura</span><div><div class="bar" style="width:87.38%;background:var(--s3)"></div></div><span class="val">61,6</span></div><div class="row"><span>Posturas empresariales</span><div><div class="bar" style="width:85.53%;background:var(--s3)"></div></div><span class="val">60,3</span></div><div class="row"><span>Voces en causas judiciales</span><div><div class="bar" style="width:80.28%;background:var(--s3)"></div></div><span class="val">56,6</span></div><div class="row"><span>Tramas judiciales explicadas</span><div><div class="bar" style="width:80.00%;background:var(--s3)"></div></div><span class="val">56,4</span></div><div class="row"><span>Reclamos sociales y gremiales</span><div><div class="bar" style="width:77.59%;background:var(--s3)"></div></div><span class="val">54,7</span></div><div class="row"><span>Cruces de la política local</span><div><div class="bar" style="width:77.02%;background:var(--s3)"></div></div><span class="val">54,3</span></div><div class="row"><span>Debates deportivos y sociales</span><div><div class="bar" style="width:75.89%;background:var(--s3)"></div></div><span class="val">53,5</span></div></div>
+</div>
+    <p class="txt close rv">Las columnas de análisis político fueron nuestra lectura más fiel: 70,5 puntos en 96 notas. Y cuando un crimen nos conmovió, también quisimos entenderlo. La nota que explicó por qué mataron a Érika Álvarez sumó 11.870 vistas: ninguna de las destacadas del estudio la superó.</p>
+    <section class="reel reel--violeta rv" aria-roledescription="carrusel" aria-label="Las notas que más abrimos para entender">
+      <div class="reel-head"><span>Las notas que más abrimos para entender</span>
+        <div class="reel-nav"><button type="button" data-dir="-1" aria-label="Foto anterior">‹</button><button type="button" data-dir="1" aria-label="Foto siguiente">›</button></div>
+      </div>
+      <div class="reel-stage"><figure class="reel-slide on" aria-roledescription="diapositiva" aria-label="1 de 3"><img src="img/carrusel-entender/hipotesis-crimen.webp" alt="Retrato de Érika Álvarez: mujer de pelo rizado y anteojos, con remera sin mangas." style="object-position:55% 22%"><figcaption class="reel-cap"><small>19 de enero · 11.870 vistas</small><b>Por qué mataron a Érika</b><span>«Las hipótesis del crimen: por qué mataron a Érika Álvarez y qué rol jugó el narcotráfico»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1121079/seguridad/hipotesis-crimen-mataron-rika-lvarez-rol-jugo-narcotrafico.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «Las hipótesis del crimen: por qué mataron a Érika Álvarez y qué rol jugó el narcotráfico» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide" aria-roledescription="diapositiva" aria-label="2 de 3"><img src="img/carrusel-entender/detencion-pareja.webp" alt="Tres capturas de video de la detención: agentes de un grupo especial y una policía junto a una mujer, al lado de una camioneta blanca." style="object-position:50% 40%" loading="lazy"><figcaption class="reel-cap"><small>2 de febrero · 11.337 vistas</small><b>La detención de la pareja de Sosa</b><span>«¿Por qué detuvieron a la pareja del &quot;Militar&quot; Sosa por el crimen de Érika Álvarez?»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1122755/seguridad/por-detuvieron-pareja-militar-sosa-crimen-rika-lvarez.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «¿Por qué detuvieron a la pareja del &quot;Militar&quot; Sosa por el crimen de Érika Álvarez?» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide cap-der" aria-roledescription="diapositiva" aria-label="3 de 3"><img src="img/carrusel-entender/senalados.webp" alt="Una mujer detenida, de pie entre un agente de un grupo especial y una policía, junto a una camioneta blanca y un patrullero." style="object-position:50% 28%" loading="lazy"><figcaption class="reel-cap"><small>3 de febrero · 9.141 vistas</small><b>Más señalados en el caso</b><span>«¿Quiénes son y por qué hay más señalados en el caso Erika Álvarez?»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1122887/seguridad/quienes-son-hay-mas-senalados-caso-erika-lvarez.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «¿Quiénes son y por qué hay más señalados en el caso Erika Álvarez?» (se abre en otra pestaña)</span> →</a></figcaption></figure></div>
+      <div class="reel-dots" role="group" aria-label="Elegir foto"></div>
+    </section>
+  </div>
+</section>
+<!-- ============ BLOQUE 03 ============ -->
+<section class="band rule blk tint" id="sentir" style="--acc:var(--s2);--acc-t:#8a5c00">
+  <div class="wrap">
+    <span class="num rv" aria-hidden="true">03</span>
+    <p class="kick rv">Conectame, Inspirame y Entreteneme</p>
+    <h2 class="rv">Nos emocionamos y esas fueron las notas que más leímos</h2>
+    <!-- [Foto de cabecera del bloque 03: .photo-wrap > figure.photo, 2000×857] -->
+    <p class="lede rv">Apenas 9 de cada 100 notas nos tocaron las emociones. Pero cuando lo hicieron, las abrimos más que a ninguna otra: las historias de nuestra comunidad tuvieron el mejor promedio de vistas por nota.</p>
+    
+    
+    <p class="txt next rv">¿Qué historias nos movieron? Las que tenían a Tucumán en el centro.</p>
+    <div class="chart rv">
+<h3>Las historias que más nos movieron</h3>
+<p class="muted">Vistas promedio por nota de los temas de las notas para sentir. Ojo: varios grupos son chicos (entre 8 y 36 notas).</p>
+<div class="rows"><div class="row"><span>Tucumanos que triunfan afuera</span><div><div class="bar" style="width:100.00%;background:var(--s2)"></div></div><span class="val">3.685</span></div><div class="row"><span>Insólitos y virales</span><div><div class="bar" style="width:70.53%;background:var(--s2)"></div></div><span class="val">2.599</span></div><div class="row"><span>Barrios y vida cotidiana</span><div><div class="bar" style="width:69.53%;background:var(--s2)"></div></div><span class="val">2.562</span></div><div class="row"><span>Dolor ante las tragedias</span><div><div class="bar" style="width:69.31%;background:var(--s2)"></div></div><span class="val">2.554</span></div><div class="row"><span>El bolsillo de la clase media</span><div><div class="bar" style="width:55.33%;background:var(--s2)"></div></div><span class="val">2.039</span></div><div class="row"><span>Promedio del estudio</span><div><div class="bar" style="width:53.54%;background:var(--soft)"></div></div><span class="val">1.973</span></div><div class="row"><span>Pasión compartida</span><div><div class="bar" style="width:50.96%;background:var(--s2)"></div></div><span class="val">1.878</span></div><div class="row"><span>Humor político</span><div><div class="bar" style="width:48.96%;background:var(--s2)"></div></div><span class="val">1.804</span></div><div class="row"><span>Memoria y justicia</span><div><div class="bar" style="width:48.66%;background:var(--s2)"></div></div><span class="val">1.793</span></div><div class="row"><span>Solidaridad y superación</span><div><div class="bar" style="width:46.40%;background:var(--s2)"></div></div><span class="val">1.710</span></div></div>
+</div>
+    <p class="txt close rv">Nos enorgullecieron los tucumanos que triunfan afuera: ocho notas con más de 3.600 vistas cada una, casi el doble del promedio. Nos dolieron las tragedias del temporal y nos importó nuestro barrio. Y cuando quisimos reírnos, elegimos la ironía política: esas columnas tuvieron 66,9 puntos en el índice de calidad interno.</p>
+    <section class="reel reel--amarillo rv" aria-roledescription="carrusel" aria-label="Las notas que más abrimos para sentir">
+      <div class="reel-head"><span>Las notas que más abrimos para sentir</span>
+        <div class="reel-nav"><button type="button" data-dir="-1" aria-label="Foto anterior">‹</button><button type="button" data-dir="1" aria-label="Foto siguiente">›</button></div>
+      </div>
+      <div class="reel-stage"><figure class="reel-slide on" aria-roledescription="diapositiva" aria-label="1 de 3"><img src="img/carrusel-sentir/el-bajo.webp" alt="Imagen del proyecto para El Bajo: un arco con la leyenda «Terminal de Ómnibus, est. 1930» y un paseo peatonal con gente caminando." style="object-position:50% 50%"><figcaption class="reel-cap"><small>27 de febrero · 9.806 vistas</small><b>El Bajo, como La Boca</b><span>«La Municipalidad capitalina propone transformar El Bajo en un barrio como La Boca»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1126021/sociedad/municipalidad-capitalina-propone-transformar-bajo-barrio-como-boca.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «La Municipalidad capitalina propone transformar El Bajo en un barrio como La Boca» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide" aria-roledescription="diapositiva" aria-label="2 de 3"><img src="img/carrusel-sentir/temporal.webp" alt="Un auto destrozado sobre una grúa, observado por un bombero de Tafí Viejo, junto a una ambulancia." style="object-position:50% 50%" loading="lazy"><figcaption class="reel-cap"><small>5 de abril · 8.513 vistas</small><b>El dolor tras el temporal</b><span>«&quot;Vivían para sus hijos&quot;: el dolor de los familiares tras la muerte de la pareja durante el temporal en Tucumán»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1131337/sociedad/vivian-para-sus-hijos-dolor-familiares-tras-muerte-pareja-durante-temporal-tucuman.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «&quot;Vivían para sus hijos&quot;: el dolor de los familiares tras la muerte de la pareja durante el temporal en Tucumán» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide cap-der" aria-roledescription="diapositiva" aria-label="3 de 3"><img src="img/carrusel-sentir/bodega.webp" alt="Un hombre camina junto a una hilera de postes de viñedo, con montañas nevadas de fondo." style="object-position:50% 45%" loading="lazy"><figcaption class="reel-cap"><small>24 de noviembre · 7.556 vistas</small><b>La mejor bodega del mundo</b><span>«El tucumano que fue a Mendoza con una idea, se quedó por amor y fundó la mejor bodega del mundo»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1163432/sociedad/tucumano-fue-mendoza-idea-se-quedo-amor-fundo-mejor-bodega-mundo.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «El tucumano que fue a Mendoza con una idea, se quedó por amor y fundó la mejor bodega del mundo» (se abre en otra pestaña)</span> →</a></figcaption></figure></div>
+      <div class="reel-dots" role="group" aria-label="Elegir foto"></div>
+    </section>
+  </div>
+</section>
+<!-- ============ BLOQUE 04 ============ -->
+<section class="band rule blk" id="resolver" style="--acc:var(--s4);--acc-t:#00805a">
+  <div class="wrap">
+    <span class="num rv" aria-hidden="true">04</span>
+    <p class="kick rv">Ayudame</p>
+    <h2 class="rv">Buscamos ayuda práctica</h2>
+    <!-- [Foto de cabecera del bloque 04: .photo-wrap > figure.photo, 2000×857] -->
+    <p class="lede rv">Una de cada 40 notas que leímos nos ayudó a resolver algo concreto: el pronóstico, una tarifa, un atajo. Fue la necesidad menos atendida del año y, aun así, la segunda que más abrimos por nota.</p>
+    <div class="chart rv">
+<h3>Las guías que buscamos</h3>
+<p class="muted">Vistas promedio por nota de los temas de servicio. El gris marca el promedio del estudio. Ojo: las guías contra estafas y de salud son solo 3 notas.</p>
+<div class="rows"><div class="row"><span>Guías contra estafas y de salud</span><div><div class="bar" style="width:100.00%;background:var(--s4)"></div></div><span class="val">4.111</span></div><div class="row"><span>Pronóstico y alertas</span><div><div class="bar" style="width:51.37%;background:var(--s4)"></div></div><span class="val">2.112</span></div><div class="row"><span>Tránsito y transporte</span><div><div class="bar" style="width:51.11%;background:var(--s4)"></div></div><span class="val">2.101</span></div><div class="row"><span>Promedio del estudio</span><div><div class="bar" style="width:47.99%;background:var(--soft)"></div></div><span class="val">1.973</span></div><div class="row"><span>Tarifas y subsidios</span><div><div class="bar" style="width:41.45%;background:var(--s4)"></div></div><span class="val">1.704</span></div><div class="row"><span>Agenda práctica y cortes</span><div><div class="bar" style="width:38.31%;background:var(--s4)"></div></div><span class="val">1.575</span></div></div>
+</div>
+    <p class="txt rv">Las guías para no caer en estafas y para cuidar la salud fueron apenas tres notas, pero promediaron más de 4.100 vistas: el doble que el promedio. «El perfil de los estafadores en Tucumán» sumó 7.305.</p>
+    
+    
+    
+    <section class="reel reel--verde rv" aria-roledescription="carrusel" aria-label="Las notas que más abrimos para resolver algo">
+      <div class="reel-head"><span>Las notas que más abrimos para resolver algo</span>
+        <div class="reel-nav"><button type="button" data-dir="-1" aria-label="Foto anterior">‹</button><button type="button" data-dir="1" aria-label="Foto siguiente">›</button></div>
+      </div>
+      <div class="reel-stage"><figure class="reel-slide on" aria-roledescription="diapositiva" aria-label="1 de 3"><img src="img/carrusel-resolver/estafadores.webp" alt="Tres hombres, dos con chalecos naranjas, cavan con palas junto a un muro de ladrillos sobre el césped." style="object-position:50% 50%"><figcaption class="reel-cap"><small>17 de mayo · 7.305 vistas</small><b>Cómo protegernos de las estafas</b><span>«El perfil de los estafadores en Tucumán: una guía para protegerse»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1137111/seguridad/perfil-estafadores-tucuman-guia-para-protegerse.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «El perfil de los estafadores en Tucumán: una guía para protegerse» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide cap-der" aria-roledescription="diapositiva" aria-label="2 de 3"><img src="img/carrusel-resolver/alerta-lluvia.webp" alt="Una familia cruza una peatonal bajo la lluvia, con una niña colgada de las manos de sus padres." style="object-position:50% 45%" loading="lazy"><figcaption class="reel-cap"><small>11 de febrero · 3.568 vistas</small><b>Alerta amarilla por lluvias</b><span>«De los 31 grados a la alerta amarilla por lluvias: cómo estará el tiempo en Tucumán este miércoles»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1123886/sociedad/de-31-grados-alerta-amarilla-lluvias-como-estara-tiempo-tucuman-este-miercoles.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «De los 31 grados a la alerta amarilla por lluvias: cómo estará el tiempo en Tucumán este miércoles» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide cap-der" aria-roledescription="diapositiva" aria-label="3 de 3"><img src="img/carrusel-resolver/aranas.webp" alt="Una araña de patas largas, de color marrón, sobre los dedos de una mano." style="object-position:50% 40%" loading="lazy"><figcaption class="reel-cap"><small>29 de mayo · 3.179 vistas</small><b>Arañas peligrosas</b><span>«Arañas peligrosas en Tucumán: cómo identificarlas, qué hacer ante una picadura y cuándo ir al médico»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1138790/sociedad/aranas-peligrosas-tucuman-como-identificarlas-hacer-ante-picadura-cuando-ir-al-medico.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «Arañas peligrosas en Tucumán: cómo identificarlas, qué hacer ante una picadura y cuándo ir al médico» (se abre en otra pestaña)</span> →</a></figcaption></figure></div>
+      <div class="reel-dots" role="group" aria-label="Elegir foto"></div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ PIE ============ -->
+<footer class="band rule foot">
+  <div class="wrap">
+    <a class="lg-flogo" href="https://www.lagaceta.com.ar/"><img src="img/lagaceta-logo.svg" alt="LA GACETA" width="160" height="17"></a>
+    <p><b>Cómo se hizo.</b> Tomamos las notas más leídas de enero a noviembre de 2026 y las ordenamos según para qué nos sirvieron: saber, entender, sentir o resolver algo. Cada nota cuenta una sola vez. Las vistas son páginas vistas. El índice de calidad interno va de 0 a 100: cuanto más alto, más fieles son los lectores de esa nota.</p>
+    <p><b>Fotos.</b> [Créditos pendientes]</p>
+  </div>
+</footer>
+
+<div id="tip" hidden></div>
+<script>
+(() => {
+  // Tooltip de los gráficos: data-tip="Título|subtítulo|s1:Etiqueta:valor|...|nota"
+  const t = document.getElementById('tip');
+  const nodo = (tag, txt) => { const n = document.createElement(tag); if (txt) n.textContent = txt; return n; };
+  const show = el => {
+    t.textContent = '';
+    el.dataset.tip.split('|').forEach((s, i) => {
+      const m = s.match(/^(s[1-6]|soft|ink|lg|rojo):(.+):(.+)$/);
+      if (m) {
+        const d = nodo('div'), a = nodo('span'), c = nodo('i');
+        c.style.background = `var(--${m[1]})`; a.append(c, m[2]); d.append(a, nodo('span', m[3])); t.append(d);
+      } else { const d = nodo(i ? 'span' : 'b', s); d.style.display = 'block'; t.append(d); }
+    });
+    t.hidden = false;
+    const r = el.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight, ancho = r.width > 320;
+    let x = ancho ? r.left + r.width / 2 - w / 2 : r.right + 8;
+    if (x + w > innerWidth - 8) x = r.left - w - 8;
+    let y = ancho ? r.top - h - 8 : r.top;
+    if (y < 8) y = ancho ? r.bottom + 8 : 8;
+    t.style.left = Math.min(Math.max(8, x), innerWidth - w - 8) + 'px';
+    t.style.top = Math.max(8, Math.min(y, innerHeight - h - 8)) + 'px';
+  };
+  document.querySelectorAll('[data-tip]').forEach(el => {
+    for (const ev of ['mouseenter', 'focus', 'click']) el.addEventListener(ev, () => show(el));
+    for (const ev of ['mouseleave', 'blur']) el.addEventListener(ev, () => { t.hidden = true; });
+  });
+  addEventListener('scroll', () => { t.hidden = true; }, { passive: true });
+
+  // Escalonado de las barras dentro de cada gráfico
+  document.querySelectorAll('.chart').forEach(ch => {
+    ch.querySelectorAll('.col,.row .bar,.stk').forEach((el, i) => el.style.setProperty('--d', (0.15 + i * 0.07) + 's'));
+    ch.querySelectorAll('.dy i').forEach((el, i) => el.style.setProperty('--d', (0.1 + i * 0.012) + 's'));
+  });
+
+  // Aparición al hacer scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Carruseles: arrancan al aparecer en pantalla, 3 s por foto, flechas, puntos, teclado y swipe
+  document.querySelectorAll('.reel').forEach(reel => {
+    const slides = [...reel.querySelectorAll('.reel-slide')], dots = reel.querySelector('.reel-dots');
+    const T = 3000;
+    let i = 0, timer = null, visible = false;
+    const bs = slides.map((s, k) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-label', 'Foto ' + (k + 1) + ': ' + s.querySelector('b').textContent);
+      b.append(document.createElement('i')); b.onclick = () => go(k, true); dots.append(b); return b;
+    });
+    reel.style.setProperty('--t', T / 1000 + 's');
+    const pintar = () => {
+      slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k !== i); });
+      bs.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); b.setAttribute('aria-current', k === i);
+        const f = b.firstChild; f.style.animation = 'none'; f.offsetWidth; f.style.animation = ''; });
+    };
+    const go = (k, manual) => { i = (k + slides.length) % slides.length; pintar(); if (manual) arrancar(); };
+    const parar = () => { clearInterval(timer); timer = null; };
+    const arrancar = () => { parar(); const p = !visible || document.hidden;
+      reel.classList.toggle('paused', p); if (!p) { pintar(); timer = setInterval(() => go(i + 1), T); } };
+    reel.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => go(i + +b.dataset.dir, true));
+    reel.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(i + 1, true); if (e.key === 'ArrowLeft') go(i - 1, true); });
+    let x0 = null;
+    reel.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    reel.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1), true); x0 = null; });
+    document.addEventListener('visibilitychange', arrancar);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; arrancar(); }, { threshold: 0 }).observe(reel);
+    pintar();
+  });
+  // Ancho de la barra de desplazamiento, para que los carruseles a sangre no desborden
+  const sb = () => document.documentElement.style.setProperty('--sb', (innerWidth - document.documentElement.clientWidth) + 'px');
+  addEventListener('resize', sb); sb();
+
+  // Slider de figuras de la portada (3 s)
+  const pf = [...document.querySelectorAll('.portada-fig img')];
+  if (pf.length > 1) { let k = 0; setInterval(() => { if (document.hidden) return; pf[k].classList.remove('on'); k = (k + 1) % pf.length; pf[k].classList.add('on'); }, 3000); }
+
+  // Barra de lectura bajo el encabezado
+  const bar = document.querySelector('.prog');
+  const prog = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+  addEventListener('scroll', prog, { passive: true }); prog();
+})();
+</script>
+</body>
+</html>
