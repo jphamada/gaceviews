@@ -206,22 +206,45 @@ a:focus-visible,[data-tip]:focus-visible{outline:2px solid var(--lg);outline-off
 /* ---- Agregados del especial ---- */
 .blk .kick{margin:0 0 12px}
 .blk h2{margin-bottom:22px}.blk .lede{margin-bottom:8px}
-/* Portada: título + grilla de 100 cuadros */
-.portada.pg{background:#fff;padding:clamp(36px,5vw,80px) max(5vw,16px)}
-.pg-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px clamp(40px,6vw,96px);align-items:center}
-.pg .portada-txt{padding:0}
-.pg .t-b{color:var(--s4)}  /* «LEÍMOS» en verde */
-.pg-fig{margin:0;width:100%;max-width:500px;justify-self:end}
-.grilla{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(4px,.55vw,7px);aspect-ratio:1}
-.grilla i{display:block;border-radius:3px}
-.js .grilla i{transform:scale(0);transition:transform .45s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.js .grilla.in i{transform:none}
-.pg-ley{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:16px;line-height:1.3}
-.pg-ley i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:8px;vertical-align:-1px}
-.pg-ley b{font:900 19px/1 Merriweather,Georgia,serif;margin-right:4px}
-.pg-nota{margin:14px 0 0;font-size:14px;color:var(--ink2)}
-@media(max-width:900px){.pg-in{grid-template-columns:1fr}.pg-fig{justify-self:start;max-width:440px}}
-@media(prefers-reduced-motion:reduce){.js .grilla i{transform:none;transition:none}}
+/* Portada: slider a sangre; cambian la foto, el porcentaje y el color de fondo */
+.portada.pg{padding:0 max(5vw,16px);border:0;color:#fff;overflow:hidden;transition:background-color .9s ease}
+.pg-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 clamp(24px,4vw,64px);min-height:clamp(560px,calc(100vh - 110px),760px)}
+.pg .portada-txt{padding:clamp(36px,4vw,56px) 0}
+.pg .kick,.pg .kick b,.pg .t-s,.pg .t-a,.pg .t-b{color:#fff}
+.pg-datos{display:grid;margin-top:clamp(22px,2.6vw,36px);padding-top:clamp(16px,1.8vw,24px);border-top:2px solid rgba(255,255,255,.55)}
+.pg-dato{grid-area:1/1;margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+.pg-dato.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .3s,transform .6s ease .3s}
+.pg-dato b{font:900 clamp(46px,4.8vw,68px)/1 Merriweather,Georgia,serif;letter-spacing:-.02em}
+.pg-dato span{font:700 clamp(21px,2vw,28px)/1.2 Merriweather,Georgia,serif}
+.pg-ctrl{display:flex;align-items:center;gap:8px;margin-top:20px}
+.pg-ctrl button{border:0;background:none;padding:0;cursor:pointer;color:#fff}
+.pg-ctrl button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pg-punto{flex:0 1 64px;height:32px;display:flex;align-items:center}
+.pg-punto{position:relative}.pg-punto:after,.pg-punto i{content:"";position:absolute;left:0;right:0;top:14px;height:4px;border-radius:2px;background:#fff}
+.pg-punto:after{opacity:.4}.pg-punto i{transform:scaleX(0);transform-origin:0 50%}
+.pg-punto.on i{animation:pg-barra var(--t,6s) linear forwards}
+.pg.quieto .pg-punto.on i{animation:none;transform:none}
+@keyframes pg-barra{to{transform:none}}
+.pg-pausa{width:32px;height:32px;flex:none;position:relative}
+.pg-pausa:before{content:"";position:absolute;left:9px;top:9px;width:4px;height:14px;border:solid #fff;border-width:0 5px;box-sizing:content-box}
+.pg.pausado .pg-pausa:before{left:10px;top:8px;width:0;height:0;border:solid transparent;border-width:8px 0 8px 14px;border-left-color:#fff}
+html:not(.js) .pg-ctrl{display:none}
+.pg-fotos{position:relative}
+.pg-foto{position:absolute;left:0;top:clamp(28px,3vw,44px);width:100%;height:calc(100% - clamp(28px,3vw,44px));object-fit:contain;object-position:50% 100%;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
+.pg-foto.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease .15s,transform .9s cubic-bezier(.2,.7,.2,1) .15s}
+/* Las figuras cortadas abajo se apoyan en el borde; las que tienen contorno completo flotan */
+.pg-foto[src*="entender"],.pg-foto[src*="sentir"]{object-position:50% 58%}
+@media(max-width:900px){.pg-in{grid-template-columns:1fr;min-height:0}.pg .portada-txt{padding:32px 0 8px}.pg-fotos{height:min(84vw,460px)}.pg-foto{top:12px;height:calc(100% - 12px)}}
+/* Computadora: 590 px de alto a todo el ancho (medida de diseño: 1900 × 590) */
+@media(min-width:901px){
+  .pg-in{height:590px;min-height:0;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:0 clamp(24px,3vw,44px)}
+  .pg .portada-txt{padding:0}.pg .kick{margin-bottom:18px}
+  .pg-datos{margin-top:22px;padding-top:18px}.pg-ctrl{margin-top:12px}
+  .pg-foto{top:28px;height:calc(100% - 28px)}
+  /* Las apaisadas bajan un poco: el contorno inferior queda fuera y la figura se apoya en el borde */
+  .pg-foto[src*="entender"],.pg-foto[src*="sentir"]{object-position:50% 100%}
+  .pg-foto[src*="entender"]{top:44px;height:calc(100% - 28px)}.pg-foto[src*="sentir"]{top:52px;height:calc(100% - 18px)}}
+@media(prefers-reduced-motion:reduce){.pg-foto,.pg-dato{transform:none}}
 /* Identidad de color de cada bloque: --acc (relleno) y --acc-t (texto) */
 .blk{border-top:6px solid var(--acc)}
 .blk .num{color:var(--acc)}.blk .kick{color:var(--acc-t)}
@@ -237,9 +260,40 @@ a:focus-visible,[data-tip]:focus-visible{outline:2px solid var(--lg);outline-off
 .reel-cap a.reel-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:9px 16px;border:1.5px solid #fff;border-radius:30px;color:#fff;text-decoration:none;font:700 13px/1 Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s}
 .reel-cap a.reel-link:hover,.reel-cap a.reel-link:focus-visible{background:#fff;color:var(--ink);outline:none}
 .reel-cap span.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+/* Títulos medianos, antesala del carrusel y tabla de historias en desarrollo */
+.tit-m{font-size:clamp(26px,3vw,38px);font-weight:900;line-height:1.15;letter-spacing:-.01em;max-width:20em;margin-bottom:14px}
+.antesala{margin-top:64px}.antesala .txt{margin:0}.antesala+.reel{margin-top:28px}
+.sagas{margin-top:48px}
+.sagas table{width:100%;border-collapse:collapse;margin-top:26px}
+.sagas .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sagas tbody tr{border-bottom:1px solid var(--soft)}
+.sagas td,.sagas tbody th{padding:26px 16px;vertical-align:middle;text-align:left}
+.sagas .sg-n{width:1.7em;padding-left:24px;font:900 clamp(48px,5.4vw,76px)/.9 Merriweather,Georgia,serif;color:var(--acc-t);font-variant-numeric:lining-nums}
+.sagas tbody .sg-t{width:32%;font:900 clamp(21px,2vw,27px)/1.2 Merriweather,Georgia,serif;text-wrap:balance}
+.sagas .sg-d{font-size:17px;line-height:1.5}
+.sagas .sg-v{width:8.5em;padding-right:24px;text-align:right;white-space:nowrap}
+.sg-v b{display:block;font:900 clamp(28px,2.8vw,38px)/1 Merriweather,Georgia,serif}
+.sg-v span{display:block;margin-top:6px;font-size:13px;color:var(--ink2)}
+.sagas+.txt{margin-top:36px}
+.sagas tbody tr:first-child{background:var(--acc-t);color:#fff;border-bottom:0}
+.sagas tr:first-child .sg-n,.sagas tr:first-child .sg-v span{color:#fff}
+/* Amarillo: el blanco no se lee encima, va texto oscuro */
+#sentir .sagas tbody tr:first-child{background:var(--acc);color:var(--ink)}
+#sentir .sagas tr:first-child .sg-n,#sentir .sagas tr:first-child .sg-v span{color:var(--ink)}
+.sagas tbody tr:first-child td,.sagas tbody tr:first-child th{padding-top:36px;padding-bottom:36px}
+@media(max-width:760px){
+  .sagas table,.sagas tbody{display:block}
+  .sagas tbody tr{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:22px 0;align-items:center}
+  .sagas tbody tr:first-child{margin:0 calc(-1*max(5vw,16px));padding:28px max(5vw,16px)}
+  .sagas table tbody tr td[class],.sagas table tbody tr th[class]{display:block;width:auto;padding:0}
+  .sagas table tbody tr td.sg-n{width:.8em}
+  .sagas tbody tr .sg-d,.sagas tbody tr .sg-v{grid-column:1/-1}.sagas tbody tr .sg-d{margin-top:8px}
+  .sagas tbody tr .sg-v{display:flex;align-items:baseline;gap:8px;text-align:left;margin-top:8px}.sg-v b{font-size:24px}.sg-v span{margin:0}}
 /* Titulares destacados (citas sin comillas) */
 .qt.tl blockquote{font:700 18px/1.4 Merriweather,Georgia,serif}
 .qt.tl blockquote:before,.qt.tl blockquote:after{content:none}
+/* En celular el alto mínimo ensanchaba el carrusel y cortaba el texto */
+@media(max-width:700px){.reel-stage{aspect-ratio:auto;height:max(300px,75vw)}}
 .figs-intro{margin:0;align-content:start;gap:26px 28px}.figs-intro .fig b{font-size:clamp(28px,2.4vw,34px)}.intro .toc{grid-column:1/-1}
 </style>
 </head>
@@ -258,7 +312,7 @@ a:focus-visible,[data-tip]:focus-visible{outline:2px solid var(--lg);outline-off
 </header>
 
 <!-- ============ PORTADA ============ -->
-<section class="portada pg">
+<section class="portada pg" data-fondos="#1a6fd8|#561eb2|#cc7600|#008552" style="background-color:#1a6fd8" aria-roledescription="carrusel" aria-label="Para qué leímos este año">
  <div class="pg-in">
   <div class="portada-txt">
     <p class="kick rv"><b>Anuario 2026</b> · Lo que buscamos en LA GACETA</p>
@@ -269,13 +323,10 @@ a:focus-visible,[data-tip]:focus-visible{outline:2px solid var(--lg);outline-off
       <span class="t-big t-b rv">leímos</span>
       <span class="t-s rv">este año en LA GACETA</span>
     </h1>
+    <div class="pg-datos"><p class="pg-dato on"><b>63%</b> <span>para enterarnos</span></p><p class="pg-dato"><b>26%</b> <span>para entender</span></p><p class="pg-dato"><b>9%</b> <span>para sentir</span></p><p class="pg-dato"><b>2,5%</b> <span>para resolver algo</span></p></div>
+    <div class="pg-ctrl"><button type="button" class="pg-pausa" aria-label="Pausar"></button><button type="button" class="pg-punto on" aria-label="63% para enterarnos"><i></i></button><button type="button" class="pg-punto" aria-label="26% para entender"><i></i></button><button type="button" class="pg-punto" aria-label="9% para sentir"><i></i></button><button type="button" class="pg-punto" aria-label="2,5% para resolver algo"><i></i></button></div>
   </div>
-  <figure class="pg-fig">
-    <div class="grilla rv" role="img" aria-label="De cada 100 notas que más leímos: 63% para enterarnos, 26% para entender, 9% para sentir, 2,5% para resolver algo"><i style="background:var(--s5);--d:0.000s"></i><i style="background:var(--s5);--d:0.012s"></i><i style="background:var(--s5);--d:0.024s"></i><i style="background:var(--s5);--d:0.036s"></i><i style="background:var(--s5);--d:0.048s"></i><i style="background:var(--s5);--d:0.060s"></i><i style="background:var(--s5);--d:0.072s"></i><i style="background:var(--s5);--d:0.084s"></i><i style="background:var(--s5);--d:0.096s"></i><i style="background:var(--s5);--d:0.108s"></i><i style="background:var(--s5);--d:0.120s"></i><i style="background:var(--s5);--d:0.132s"></i><i style="background:var(--s5);--d:0.144s"></i><i style="background:var(--s5);--d:0.156s"></i><i style="background:var(--s5);--d:0.168s"></i><i style="background:var(--s5);--d:0.180s"></i><i style="background:var(--s5);--d:0.192s"></i><i style="background:var(--s5);--d:0.204s"></i><i style="background:var(--s5);--d:0.216s"></i><i style="background:var(--s5);--d:0.228s"></i><i style="background:var(--s5);--d:0.240s"></i><i style="background:var(--s5);--d:0.252s"></i><i style="background:var(--s5);--d:0.264s"></i><i style="background:var(--s5);--d:0.276s"></i><i style="background:var(--s5);--d:0.288s"></i><i style="background:var(--s5);--d:0.300s"></i><i style="background:var(--s5);--d:0.312s"></i><i style="background:var(--s5);--d:0.324s"></i><i style="background:var(--s5);--d:0.336s"></i><i style="background:var(--s5);--d:0.348s"></i><i style="background:var(--s5);--d:0.360s"></i><i style="background:var(--s5);--d:0.372s"></i><i style="background:var(--s5);--d:0.384s"></i><i style="background:var(--s5);--d:0.396s"></i><i style="background:var(--s5);--d:0.408s"></i><i style="background:var(--s5);--d:0.420s"></i><i style="background:var(--s5);--d:0.432s"></i><i style="background:var(--s5);--d:0.444s"></i><i style="background:var(--s5);--d:0.456s"></i><i style="background:var(--s5);--d:0.468s"></i><i style="background:var(--s5);--d:0.480s"></i><i style="background:var(--s5);--d:0.492s"></i><i style="background:var(--s5);--d:0.504s"></i><i style="background:var(--s5);--d:0.516s"></i><i style="background:var(--s5);--d:0.528s"></i><i style="background:var(--s5);--d:0.540s"></i><i style="background:var(--s5);--d:0.552s"></i><i style="background:var(--s5);--d:0.564s"></i><i style="background:var(--s5);--d:0.576s"></i><i style="background:var(--s5);--d:0.588s"></i><i style="background:var(--s5);--d:0.600s"></i><i style="background:var(--s5);--d:0.612s"></i><i style="background:var(--s5);--d:0.624s"></i><i style="background:var(--s5);--d:0.636s"></i><i style="background:var(--s5);--d:0.648s"></i><i style="background:var(--s5);--d:0.660s"></i><i style="background:var(--s5);--d:0.672s"></i><i style="background:var(--s5);--d:0.684s"></i><i style="background:var(--s5);--d:0.696s"></i><i style="background:var(--s5);--d:0.708s"></i><i style="background:var(--s5);--d:0.720s"></i><i style="background:var(--s5);--d:0.732s"></i><i style="background:var(--s5);--d:0.744s"></i><i style="background:var(--s3);--d:0.756s"></i><i style="background:var(--s3);--d:0.768s"></i><i style="background:var(--s3);--d:0.780s"></i><i style="background:var(--s3);--d:0.792s"></i><i style="background:var(--s3);--d:0.804s"></i><i style="background:var(--s3);--d:0.816s"></i><i style="background:var(--s3);--d:0.828s"></i><i style="background:var(--s3);--d:0.840s"></i><i style="background:var(--s3);--d:0.852s"></i><i style="background:var(--s3);--d:0.864s"></i><i style="background:var(--s3);--d:0.876s"></i><i style="background:var(--s3);--d:0.888s"></i><i style="background:var(--s3);--d:0.900s"></i><i style="background:var(--s3);--d:0.912s"></i><i style="background:var(--s3);--d:0.924s"></i><i style="background:var(--s3);--d:0.936s"></i><i style="background:var(--s3);--d:0.948s"></i><i style="background:var(--s3);--d:0.960s"></i><i style="background:var(--s3);--d:0.972s"></i><i style="background:var(--s3);--d:0.984s"></i><i style="background:var(--s3);--d:0.996s"></i><i style="background:var(--s3);--d:1.008s"></i><i style="background:var(--s3);--d:1.020s"></i><i style="background:var(--s3);--d:1.032s"></i><i style="background:var(--s3);--d:1.044s"></i><i style="background:var(--s3);--d:1.056s"></i><i style="background:var(--s2);--d:1.068s"></i><i style="background:var(--s2);--d:1.080s"></i><i style="background:var(--s2);--d:1.092s"></i><i style="background:var(--s2);--d:1.104s"></i><i style="background:var(--s2);--d:1.116s"></i><i style="background:var(--s2);--d:1.128s"></i><i style="background:var(--s2);--d:1.140s"></i><i style="background:var(--s2);--d:1.152s"></i><i style="background:var(--s2);--d:1.164s"></i><i style="background:var(--s4);--d:1.176s"></i><i style="background:var(--s4);--d:1.188s"></i></div>
-    <figcaption>
-      <ul class="pg-ley rv"><li><i style="background:var(--s5)"></i><b>63%</b> para enterarnos</li><li><i style="background:var(--s3)"></i><b>26%</b> para entender</li><li><i style="background:var(--s2)"></i><b>9%</b> para sentir</li><li><i style="background:var(--s4)"></i><b>2,5%</b> para resolver algo</li></ul>
-    </figcaption>
-  </figure>
+  <div class="pg-fotos"><img class="pg-foto on" src="img/portada/enterarnos.webp" alt="Un hombre de camisa azul lee, serio, la pantalla de su celular." width="566" height="1100"><img class="pg-foto" src="img/portada/entender.webp" alt="Una mujer lee un artículo en la computadora, pensativa, mientras toma notas en un cuaderno." width="1100" height="690"><img class="pg-foto" src="img/portada/sentir.webp" alt="Una mujer y un hombre, abrazados, sonríen mientras miran una tableta." width="1100" height="817"><img class="pg-foto" src="img/portada/resolver.webp" alt="Una mujer con piloto y paraguas sonríe al consultar su celular." width="547" height="905"></div>
  </div>
 </section>
 
@@ -302,18 +353,21 @@ a:focus-visible,[data-tip]:focus-visible{outline:2px solid var(--lg);outline-off
     <p class="lede rv">Seis de cada diez notas que más leímos nos sirvieron para una sola cosa: enterarnos. Accidentes, crímenes, temporales, partidos y decisiones de gobierno se llevaron casi dos tercios de las vistas del año.</p>
     <div class="chart rv">
 <h3>Para qué leímos, mes por mes</h3>
-<p class="muted">Porcentaje de las notas de cada mes según la gran pregunta a la que respondieron. Pasá el cursor o tocá una columna para ver el detalle.</p>
+<p class="muted">Ordenamos las notas más leídas en cuatro grupos, según para qué nos sirvieron: enterarnos de lo que pasó (Saber), entender por qué pasó (Comprender), emocionarnos o entretenernos (Sentir) y resolver algo del día a día (Hacer). Cada columna es un mes: cuanto más espacio ocupa un color, más notas de ese grupo leímos. Pasá el cursor o tocá una columna para ver los porcentajes.</p>
 <div class="legend"><span><i style="background:var(--s5)"></i>Saber</span><span><i style="background:var(--s3)"></i>Comprender</span><span><i style="background:var(--s2)"></i>Sentir</span><span><i style="background:var(--s4)"></i>Hacer</span></div><div class="cols" style="--n:11"><div class="col" tabindex="0" role="img" aria-label="Enero" data-tip="Enero|s5:Saber:62,0%|s3:Comprender:26,3%|s2:Sentir:7,2%|s4:Hacer:4,4%"><i style="flex:62.050 0 0;background:var(--s5)"></i><i style="flex:26.316 0 0;background:var(--s3)"></i><i style="flex:7.202 0 0;background:var(--s2)"></i><i style="flex:4.432 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Febrero" data-tip="Febrero|s5:Saber:66,1%|s3:Comprender:24,9%|s2:Sentir:6,3%|s4:Hacer:2,6%"><i style="flex:66.138 0 0;background:var(--s5)"></i><i style="flex:24.868 0 0;background:var(--s3)"></i><i style="flex:6.349 0 0;background:var(--s2)"></i><i style="flex:2.646 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Marzo" data-tip="Marzo|s5:Saber:64,9%|s3:Comprender:24,9%|s2:Sentir:8,3%|s4:Hacer:2,0%"><i style="flex:64.857 0 0;background:var(--s5)"></i><i style="flex:24.857 0 0;background:var(--s3)"></i><i style="flex:8.286 0 0;background:var(--s2)"></i><i style="flex:2.000 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Abril" data-tip="Abril|s5:Saber:58,9%|s3:Comprender:27,0%|s2:Sentir:12,5%|s4:Hacer:1,6%"><i style="flex:58.882 0 0;background:var(--s5)"></i><i style="flex:26.974 0 0;background:var(--s3)"></i><i style="flex:12.500 0 0;background:var(--s2)"></i><i style="flex:1.645 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Mayo" data-tip="Mayo|s5:Saber:59,4%|s3:Comprender:27,4%|s2:Sentir:10,3%|s4:Hacer:2,8%"><i style="flex:59.431 0 0;background:var(--s5)"></i><i style="flex:27.402 0 0;background:var(--s3)"></i><i style="flex:10.320 0 0;background:var(--s2)"></i><i style="flex:2.847 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Junio" data-tip="Junio|s5:Saber:63,2%|s3:Comprender:26,9%|s2:Sentir:7,6%|s4:Hacer:2,2%"><i style="flex:63.229 0 0;background:var(--s5)"></i><i style="flex:26.906 0 0;background:var(--s3)"></i><i style="flex:7.623 0 0;background:var(--s2)"></i><i style="flex:2.242 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Julio" data-tip="Julio|s5:Saber:60,1%|s3:Comprender:29,3%|s2:Sentir:7,6%|s4:Hacer:3,0%"><i style="flex:60.101 0 0;background:var(--s5)"></i><i style="flex:29.293 0 0;background:var(--s3)"></i><i style="flex:7.576 0 0;background:var(--s2)"></i><i style="flex:3.030 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Agosto" data-tip="Agosto|s5:Saber:63,6%|s3:Comprender:24,3%|s2:Sentir:11,2%|s4:Hacer:1,0%"><i style="flex:63.592 0 0;background:var(--s5)"></i><i style="flex:24.272 0 0;background:var(--s3)"></i><i style="flex:11.165 0 0;background:var(--s2)"></i><i style="flex:0.971 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Septiembre" data-tip="Septiembre|s5:Saber:61,4%|s3:Comprender:22,9%|s2:Sentir:12,7%|s4:Hacer:3,0%"><i style="flex:61.446 0 0;background:var(--s5)"></i><i style="flex:22.892 0 0;background:var(--s3)"></i><i style="flex:12.651 0 0;background:var(--s2)"></i><i style="flex:3.012 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Octubre" data-tip="Octubre|s5:Saber:61,6%|s3:Comprender:29,9%|s2:Sentir:7,3%|s4:Hacer:1,1%"><i style="flex:61.582 0 0;background:var(--s5)"></i><i style="flex:29.944 0 0;background:var(--s3)"></i><i style="flex:7.345 0 0;background:var(--s2)"></i><i style="flex:1.130 0 0;background:var(--s4)"></i></div><div class="col" tabindex="0" role="img" aria-label="Noviembre" data-tip="Noviembre|s5:Saber:68,3%|s3:Comprender:25,0%|s2:Sentir:4,9%|s4:Hacer:1,8%"><i style="flex:68.293 0 0;background:var(--s5)"></i><i style="flex:25.000 0 0;background:var(--s3)"></i><i style="flex:4.878 0 0;background:var(--s2)"></i><i style="flex:1.829 0 0;background:var(--s4)"></i></div></div><div class="mlab" style="--n:11"><div>Ene</div><div>Feb</div><div>Mar</div><div>Abr</div><div>May</div><div>Jun</div><div>Jul</div><div>Ago</div><div>Sep</div><div>Oct</div><div>Nov</div></div><div class="ev" style="--n:11"><div>Crimen de Érika Álvarez</div><div></div><div></div><div>Temporal</div><div></div><div>Mundial</div><div></div><div></div><div></div><div></div><div></div></div>
 </div>
     <p class="txt rv">La proporción casi no se movió: mes a mes, las notas para enterarnos estuvieron entre el 59% y el 68%. El único sacudón fue abril. El temporal nos dejó historias de dolor y las notas para sentir llegaron a una de cada ocho, el máximo del año.</p>
-    <p class="txt next rv">Pero no todo fue la noticia del día. Hubo historias que seguimos como una serie, capítulo tras capítulo. ¿Cuáles nos engancharon más?</p>
-    <div class="chart rv">
-<h3>Las historias que seguimos como una serie</h3>
-<p class="muted">Temas que más nos interesaron durante el año según el índice de calidad interno (de 0 a 100).</p>
-<div class="rows"><div class="row"><span>La pelea por el Rectorado de la UNT</span><div><div class="bar" style="width:100.00%;background:var(--s5)"></div></div><span class="val">61,0</span></div><div class="row"><span>El caso Érika Álvarez</span><div><div class="bar" style="width:99.51%;background:var(--s5)"></div></div><span class="val">60,7</span></div><div class="row"><span>La carrera hacia 2027</span><div><div class="bar" style="width:98.69%;background:var(--s5)"></div></div><span class="val">60,2</span></div><div class="row"><span>Causas judiciales en curso</span><div><div class="bar" style="width:95.08%;background:var(--s5)"></div></div><span class="val">58,0</span></div><div class="row"><span>Noticias del momento (promedio)</span><div><div class="bar" style="width:87.70%;background:var(--soft)"></div></div><span class="val">53,5</span></div><div class="row"><span>Mercado de pases y DT</span><div><div class="bar" style="width:80.33%;background:var(--s5)"></div></div><span class="val">49,0</span></div></div>
-</div>
-    <p class="txt close rv">Las sagas nos fidelizaron más que la noticia suelta. La pelea por el Rectorado de la UNT (74 notas) y el caso Érika Álvarez (69) superaron los 60 puntos; las noticias del momento promediaron 53,5. Cuando ya conocíamos la historia, volvíamos por el capítulo siguiente.</p>
-    <section class="reel reel--azul rv" aria-roledescription="carrusel" aria-label="Las notas que más abrimos para enterarnos">
+    
+    <div class="sagas">
+      <h3 class="tit-m rv">Las historias que seguimos como una serie</h3>
+      <p class="txt rv">Algunos temas tuvieron una cobertura amplia, durante varias semanas, y no todos despertaron el mismo interés. Reunimos los cinco que más seguimos y los ordenamos según nuestro índice de calidad interno, que va de 0 a 100.</p>
+      <table class="rv" role="table" aria-label="Las historias que seguimos como una serie">
+        <thead role="rowgroup" class="vh"><tr role="row"><th role="columnheader">Puesto</th><th role="columnheader">Tema</th><th role="columnheader">De qué se trató</th><th role="columnheader">Índice de calidad interno (0 a 100)</th></tr></thead>
+        <tbody role="rowgroup"><tr role="row"><td role="cell" class="sg-n">1</td><th role="rowheader" scope="row" class="sg-t">La pelea por el Rectorado de la UNT</th><td role="cell" class="sg-d">¿Podía el rector volver a ser candidato? La pregunta llegó a la Justicia: un fallo dejó a Pagani fuera de la elección y, a fines de mayo, Grunauer quedó al frente de la Universidad.</td><td role="cell" class="sg-v"><b>61,0</b><span>índice de calidad</span></td></tr><tr role="row"><td role="cell" class="sg-n">2</td><th role="rowheader" scope="row" class="sg-t">El caso Érika Álvarez</th><td role="cell" class="sg-d">Un femicidio que conmovió a Tucumán y abrió una investigación sobre vínculos narco. Seguimos las detenciones, las hipótesis y el camino al juicio de Felipe «El Militar» Sosa.</td><td role="cell" class="sg-v"><b>60,7</b><span>índice de calidad</span></td></tr><tr role="row"><td role="cell" class="sg-n">3</td><th role="rowheader" scope="row" class="sg-t">La carrera hacia 2027</th><td role="cell" class="sg-d">Falta para votar, pero la pelea ya empezó. Quisimos saber quiénes suenan para la Legislatura, qué alianzas se arman y qué dicen las encuestas.</td><td role="cell" class="sg-v"><b>60,2</b><span>índice de calidad</span></td></tr><tr role="row"><td role="cell" class="sg-n">4</td><th role="rowheader" scope="row" class="sg-t">Los juicios y conflictos que no soltamos</th><td role="cell" class="sg-d">El juicio por el crimen de Paulina Lebbos, que terminó en mayo con dos absoluciones, y los planes para descomprimir el Camino del Perú, entre otros.</td><td role="cell" class="sg-v"><b>58,0</b><span>índice de calidad</span></td></tr><tr role="row"><td role="cell" class="sg-n">5</td><th role="rowheader" scope="row" class="sg-t">El mercado de pases</th><td role="cell" class="sg-d">Refuerzos, altas, bajas y entrenadores: Atlético y San Martín nos tuvieron pendientes de cada negociación.</td><td role="cell" class="sg-v"><b>49,0</b><span>índice de calidad</span></td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="antesala"><h3 class="tit-m rv">Tres noticias que quisimos abrir enseguida</h3><p class="txt rv">Un accidente en Horco Molle, una herencia millonaria bajo sospecha y la casa que compró el gobernador en Tafí del Valle. Entre las noticias del momento, fueron las tres que más vistas sumaron en el año. Recorrelas y entrá a la que te hayas perdido.</p></div><section class="reel reel--azul rv" aria-roledescription="carrusel" aria-label="Las notas que más abrimos para enterarnos">
       <div class="reel-head"><span>Las notas que más abrimos para enterarnos</span>
         <div class="reel-nav"><button type="button" data-dir="-1" aria-label="Foto anterior">‹</button><button type="button" data-dir="1" aria-label="Foto siguiente">›</button></div>
       </div>
@@ -333,13 +387,16 @@ a:focus-visible,[data-tip]:focus-visible{outline:2px solid var(--lg);outline-off
     
     
     <p class="txt next rv">¿Y qué quisimos entender? La respuesta tiene nombre propio: el poder.</p>
-    <div class="chart rv">
-<h3>Qué quisimos entender</h3>
-<p class="muted">Índice de calidad interno promedio (0 a 100) de los temas de las notas para comprender.</p>
-<div class="rows"><div class="row"><span>Análisis político y columnas</span><div><div class="bar" style="width:100.00%;background:var(--s3)"></div></div><span class="val">70,5</span></div><div class="row"><span>Economía doméstica</span><div><div class="bar" style="width:91.21%;background:var(--s3)"></div></div><span class="val">64,3</span></div><div class="row"><span>Geopolítica, historia y cultura</span><div><div class="bar" style="width:87.66%;background:var(--s3)"></div></div><span class="val">61,8</span></div><div class="row"><span>Agua e infraestructura</span><div><div class="bar" style="width:87.38%;background:var(--s3)"></div></div><span class="val">61,6</span></div><div class="row"><span>Posturas empresariales</span><div><div class="bar" style="width:85.53%;background:var(--s3)"></div></div><span class="val">60,3</span></div><div class="row"><span>Voces en causas judiciales</span><div><div class="bar" style="width:80.28%;background:var(--s3)"></div></div><span class="val">56,6</span></div><div class="row"><span>Tramas judiciales explicadas</span><div><div class="bar" style="width:80.00%;background:var(--s3)"></div></div><span class="val">56,4</span></div><div class="row"><span>Reclamos sociales y gremiales</span><div><div class="bar" style="width:77.59%;background:var(--s3)"></div></div><span class="val">54,7</span></div><div class="row"><span>Cruces de la política local</span><div><div class="bar" style="width:77.02%;background:var(--s3)"></div></div><span class="val">54,3</span></div><div class="row"><span>Debates deportivos y sociales</span><div><div class="bar" style="width:75.89%;background:var(--s3)"></div></div><span class="val">53,5</span></div></div>
-</div>
+    <div class="sagas">
+      <h3 class="tit-m rv">Qué quisimos entender</h3>
+      <p class="txt rv">Cuando buscamos explicaciones, hubo cinco temas que nos atraparon más que el resto. Los ordenamos según nuestro índice de calidad interno, que va de 0 a 100.</p>
+      <table class="rv" role="table" aria-label="Qué quisimos entender">
+        <thead role="rowgroup" class="vh"><tr role="row"><th role="columnheader">Puesto</th><th role="columnheader">Tema</th><th role="columnheader">De qué se trató</th><th role="columnheader">Índice de calidad interno (0 a 100)</th></tr></thead>
+        <tbody role="rowgroup"><tr role="row"><td role="cell" class="sg-n">1</td><th role="rowheader" scope="row" class="sg-t">El poder, analizado</th><td role="cell" class="sg-d">Las columnas sobre la política tucumana y nacional: el lugar de la provincia en el mapa de Milei, los movimientos de Jaldo y los legisladores que no podrán ir por otra reelección.</td><td role="cell" class="sg-v"><b>70,5</b><span>índice de calidad</span></td></tr><tr role="row"><td role="cell" class="sg-n">2</td><th role="rowheader" scope="row" class="sg-t">Por qué no alcanza la plata</th><td role="cell" class="sg-d">El sueldo que rinde poco aunque la inflación parezca bajar, el fin de los «nuevos ricos» y la distancia entre la macro y el bolsillo.</td><td role="cell" class="sg-v"><b>64,3</b><span>índice de calidad</span></td></tr><tr role="row"><td role="cell" class="sg-n">3</td><th role="rowheader" scope="row" class="sg-t">El mundo, la historia y la cultura</th><td role="cell" class="sg-d">Del cumpleaños del tucumano más importante de la historia a los tucumanos acusados de lavar dinero del Comando Vermelho.</td><td role="cell" class="sg-v"><b>61,8</b><span>índice de calidad</span></td></tr><tr role="row"><td role="cell" class="sg-n">4</td><th role="rowheader" scope="row" class="sg-t">La ciudad y sus obras</th><td role="cell" class="sg-d">Agua, calles y gestión pública. Quisimos saber, por ejemplo, si en la Fanzolato nace un nuevo Camino del Perú.</td><td role="cell" class="sg-v"><b>61,6</b><span>índice de calidad</span></td></tr><tr role="row"><td role="cell" class="sg-n">5</td><th role="rowheader" scope="row" class="sg-t">Lo que piensan los empresarios</th><td role="cell" class="sg-d">Las voces de la producción: la competitividad del azúcar, los embargos de ARCA y la caída de los ingresos.</td><td role="cell" class="sg-v"><b>60,3</b><span>índice de calidad</span></td></tr></tbody>
+      </table>
+    </div>
     <p class="txt close rv">Las columnas de análisis político fueron nuestra lectura más fiel: 70,5 puntos en 96 notas. Y cuando un crimen nos conmovió, también quisimos entenderlo. La nota que explicó por qué mataron a Érika Álvarez sumó 11.870 vistas: ninguna de las destacadas del estudio la superó.</p>
-    <section class="reel reel--violeta rv" aria-roledescription="carrusel" aria-label="Las notas que más abrimos para entender">
+    <div class="antesala"><h3 class="tit-m rv">Un crimen que necesitamos entender</h3><p class="txt rv">Por qué mataron a Érika Álvarez, por qué detuvieron a la pareja de Sosa y quiénes son los demás señalados. Las tres explicaciones que más abrimos en el año hablan del mismo caso. Recorrelas en orden y reconstruí la historia.</p></div><section class="reel reel--violeta rv" aria-roledescription="carrusel" aria-label="Las notas que más abrimos para entender">
       <div class="reel-head"><span>Las notas que más abrimos para entender</span>
         <div class="reel-nav"><button type="button" data-dir="-1" aria-label="Foto anterior">‹</button><button type="button" data-dir="1" aria-label="Foto siguiente">›</button></div>
       </div>
@@ -359,14 +416,17 @@ a:focus-visible,[data-tip]:focus-visible{outline:2px solid var(--lg);outline-off
     
     
     <p class="txt next rv">¿Qué historias nos movieron? Las que tenían a Tucumán en el centro.</p>
-    <div class="chart rv">
-<h3>Las historias que más nos movieron</h3>
-<p class="muted">Vistas promedio por nota de los temas de las notas para sentir. Ojo: varios grupos son chicos (entre 8 y 36 notas).</p>
-<div class="rows"><div class="row"><span>Tucumanos que triunfan afuera</span><div><div class="bar" style="width:100.00%;background:var(--s2)"></div></div><span class="val">3.685</span></div><div class="row"><span>Insólitos y virales</span><div><div class="bar" style="width:70.53%;background:var(--s2)"></div></div><span class="val">2.599</span></div><div class="row"><span>Barrios y vida cotidiana</span><div><div class="bar" style="width:69.53%;background:var(--s2)"></div></div><span class="val">2.562</span></div><div class="row"><span>Dolor ante las tragedias</span><div><div class="bar" style="width:69.31%;background:var(--s2)"></div></div><span class="val">2.554</span></div><div class="row"><span>El bolsillo de la clase media</span><div><div class="bar" style="width:55.33%;background:var(--s2)"></div></div><span class="val">2.039</span></div><div class="row"><span>Promedio del estudio</span><div><div class="bar" style="width:53.54%;background:var(--soft)"></div></div><span class="val">1.973</span></div><div class="row"><span>Pasión compartida</span><div><div class="bar" style="width:50.96%;background:var(--s2)"></div></div><span class="val">1.878</span></div><div class="row"><span>Humor político</span><div><div class="bar" style="width:48.96%;background:var(--s2)"></div></div><span class="val">1.804</span></div><div class="row"><span>Memoria y justicia</span><div><div class="bar" style="width:48.66%;background:var(--s2)"></div></div><span class="val">1.793</span></div><div class="row"><span>Solidaridad y superación</span><div><div class="bar" style="width:46.40%;background:var(--s2)"></div></div><span class="val">1.710</span></div></div>
-</div>
+    <div class="sagas">
+      <h3 class="tit-m rv">Las historias que más nos movieron</h3>
+      <p class="txt rv">Fueron pocas, pero no pasaron inadvertidas. Estos son los cinco temas que más abrimos, ordenados por el promedio de vistas de cada nota.</p>
+      <table class="rv" role="table" aria-label="Las historias que más nos movieron">
+        <thead role="rowgroup" class="vh"><tr role="row"><th role="columnheader">Puesto</th><th role="columnheader">Tema</th><th role="columnheader">De qué se trató</th><th role="columnheader">Vistas promedio por nota</th></tr></thead>
+        <tbody role="rowgroup"><tr role="row"><td role="cell" class="sg-n">1</td><th role="rowheader" scope="row" class="sg-t">Tucumanos que triunfan afuera</th><td role="cell" class="sg-d">El que fundó en Mendoza la mejor bodega del mundo, la familia que les hizo un asado a tres campeones en Kansas City y Silvana Tenreyro, asesora en el FMI.</td><td role="cell" class="sg-v"><b>3.685</b><span>vistas por nota</span></td></tr><tr role="row"><td role="cell" class="sg-n">2</td><th role="rowheader" scope="row" class="sg-t">Historias insólitas y virales</th><td role="cell" class="sg-d">La abogada sancionada por citar fallos que inventó la inteligencia artificial y el gol viral de un clásico de la Liga.</td><td role="cell" class="sg-v"><b>2.599</b><span>vistas por nota</span></td></tr><tr role="row"><td role="cell" class="sg-n">3</td><th role="rowheader" scope="row" class="sg-t">Nuestros barrios</th><td role="cell" class="sg-d">El plan para que El Bajo se parezca a La Boca, los 309 barrios que serían 20 distritos y las noches en vela en las veredas de los hospitales.</td><td role="cell" class="sg-v"><b>2.562</b><span>vistas por nota</span></td></tr><tr role="row"><td role="cell" class="sg-n">4</td><th role="rowheader" scope="row" class="sg-t">El dolor de las tragedias</th><td role="cell" class="sg-d">La pareja que murió durante el temporal y «vivía para sus hijos», y los vecinos de Los Gómez, frente a la peor inundación que recuerdan.</td><td role="cell" class="sg-v"><b>2.554</b><span>vistas por nota</span></td></tr><tr role="row"><td role="cell" class="sg-n">5</td><th role="rowheader" scope="row" class="sg-t">La clase media que hace cuentas</th><td role="cell" class="sg-d">Ahorros perdidos en una estafa, la casa propia que ya no se puede comprar y una pregunta de fondo: qué queda de la clase media.</td><td role="cell" class="sg-v"><b>2.039</b><span>vistas por nota</span></td></tr></tbody>
+      </table>
+    </div>
     <p class="txt close rv">Nos enorgullecieron los tucumanos que triunfan afuera: ocho notas con más de 3.600 vistas cada una, casi el doble del promedio. Nos dolieron las tragedias del temporal y nos importó nuestro barrio. Y cuando quisimos reírnos, elegimos la ironía política: esas columnas tuvieron 66,9 puntos en el índice de calidad interno.</p>
-    <section class="reel reel--amarillo rv" aria-roledescription="carrusel" aria-label="Las notas que más abrimos para sentir">
-      <div class="reel-head"><span>Las notas que más abrimos para sentir</span>
+    <div class="antesala"><h3 class="tit-m rv">Tres historias que nos tocaron de cerca</h3><p class="txt rv">Un barrio que sueña con parecerse a La Boca, una pareja que el temporal se llevó y un tucumano que fundó en Mendoza la mejor bodega del mundo. Ilusión, dolor y orgullo, en tres notas. Recorrelas y quedate con la que más te movilice.</p></div><section class="reel reel--amarillo rv" aria-roledescription="carrusel" aria-label="Historias que abrimos para sentir">
+      <div class="reel-head"><span>Historias que abrimos para sentir</span>
         <div class="reel-nav"><button type="button" data-dir="-1" aria-label="Foto anterior">‹</button><button type="button" data-dir="1" aria-label="Foto siguiente">›</button></div>
       </div>
       <div class="reel-stage"><figure class="reel-slide on" aria-roledescription="diapositiva" aria-label="1 de 3"><img src="img/carrusel-sentir/el-bajo.webp" alt="Imagen del proyecto para El Bajo: un arco con la leyenda «Terminal de Ómnibus, est. 1930» y un paseo peatonal con gente caminando." style="object-position:50% 50%"><figcaption class="reel-cap"><small>27 de febrero · 9.806 vistas</small><b>El Bajo, como La Boca</b><span>«La Municipalidad capitalina propone transformar El Bajo en un barrio como La Boca»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1126021/sociedad/municipalidad-capitalina-propone-transformar-bajo-barrio-como-boca.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «La Municipalidad capitalina propone transformar El Bajo en un barrio como La Boca» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide" aria-roledescription="diapositiva" aria-label="2 de 3"><img src="img/carrusel-sentir/temporal.webp" alt="Un auto destrozado sobre una grúa, observado por un bombero de Tafí Viejo, junto a una ambulancia." style="object-position:50% 50%" loading="lazy"><figcaption class="reel-cap"><small>5 de abril · 8.513 vistas</small><b>El dolor tras el temporal</b><span>«&quot;Vivían para sus hijos&quot;: el dolor de los familiares tras la muerte de la pareja durante el temporal en Tucumán»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1131337/sociedad/vivian-para-sus-hijos-dolor-familiares-tras-muerte-pareja-durante-temporal-tucuman.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «&quot;Vivían para sus hijos&quot;: el dolor de los familiares tras la muerte de la pareja durante el temporal en Tucumán» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide cap-der" aria-roledescription="diapositiva" aria-label="3 de 3"><img src="img/carrusel-sentir/bodega.webp" alt="Un hombre camina junto a una hilera de postes de viñedo, con montañas nevadas de fondo." style="object-position:50% 45%" loading="lazy"><figcaption class="reel-cap"><small>24 de noviembre · 7.556 vistas</small><b>La mejor bodega del mundo</b><span>«El tucumano que fue a Mendoza con una idea, se quedó por amor y fundó la mejor bodega del mundo»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1163432/sociedad/tucumano-fue-mendoza-idea-se-quedo-amor-fundo-mejor-bodega-mundo.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «El tucumano que fue a Mendoza con una idea, se quedó por amor y fundó la mejor bodega del mundo» (se abre en otra pestaña)</span> →</a></figcaption></figure></div>
@@ -382,17 +442,20 @@ a:focus-visible,[data-tip]:focus-visible{outline:2px solid var(--lg);outline-off
     <h2 class="rv">Buscamos ayuda práctica</h2>
     <!-- [Foto de cabecera del bloque 04: .photo-wrap > figure.photo, 2000×857] -->
     <p class="lede rv">Una de cada 40 notas que leímos nos ayudó a resolver algo concreto: el pronóstico, una tarifa, un atajo. Fue la necesidad menos atendida del año y, aun así, la segunda que más abrimos por nota.</p>
-    <div class="chart rv">
-<h3>Las guías que buscamos</h3>
-<p class="muted">Vistas promedio por nota de los temas de servicio. El gris marca el promedio del estudio. Ojo: las guías contra estafas y de salud son solo 3 notas.</p>
-<div class="rows"><div class="row"><span>Guías contra estafas y de salud</span><div><div class="bar" style="width:100.00%;background:var(--s4)"></div></div><span class="val">4.111</span></div><div class="row"><span>Pronóstico y alertas</span><div><div class="bar" style="width:51.37%;background:var(--s4)"></div></div><span class="val">2.112</span></div><div class="row"><span>Tránsito y transporte</span><div><div class="bar" style="width:51.11%;background:var(--s4)"></div></div><span class="val">2.101</span></div><div class="row"><span>Promedio del estudio</span><div><div class="bar" style="width:47.99%;background:var(--soft)"></div></div><span class="val">1.973</span></div><div class="row"><span>Tarifas y subsidios</span><div><div class="bar" style="width:41.45%;background:var(--s4)"></div></div><span class="val">1.704</span></div><div class="row"><span>Agenda práctica y cortes</span><div><div class="bar" style="width:38.31%;background:var(--s4)"></div></div><span class="val">1.575</span></div></div>
-</div>
+    <div class="sagas">
+      <h3 class="tit-m rv">Los explicativos que más nos sirvieron</h3>
+      <p class="txt rv">Notas para usar en el momento: cuidarnos, movernos, organizarnos. Reunimos los cinco temas de servicio y los ordenamos por el promedio de vistas de cada nota.</p>
+      <table class="rv" role="table" aria-label="Los explicativos que más nos sirvieron">
+        <thead role="rowgroup" class="vh"><tr role="row"><th role="columnheader">Puesto</th><th role="columnheader">Tema</th><th role="columnheader">De qué se trató</th><th role="columnheader">Vistas promedio por nota</th></tr></thead>
+        <tbody role="rowgroup"><tr role="row"><td role="cell" class="sg-n">1</td><th role="rowheader" scope="row" class="sg-t">Cómo cuidarnos</th><td role="cell" class="sg-d">El perfil de los estafadores para no caer en la trampa y qué hacer ante la picadura de una araña peligrosa.</td><td role="cell" class="sg-v"><b>4.111</b><span>vistas por nota</span></td></tr><tr role="row"><td role="cell" class="sg-n">2</td><th role="rowheader" scope="row" class="sg-t">Qué tiempo va a hacer</th><td role="cell" class="sg-d">Pronósticos y alertas: si llovía en Carnaval o cómo seguía el tiempo cuando pasamos de los 31 grados a la alerta amarilla.</td><td role="cell" class="sg-v"><b>2.112</b><span>vistas por nota</span></td></tr><tr role="row"><td role="cell" class="sg-n">3</td><th role="rowheader" scope="row" class="sg-t">Cómo movernos</th><td role="cell" class="sg-d">La nueva ley de tránsito y el atajo para esquivar el Camino del Perú: seis minutos contra 15.</td><td role="cell" class="sg-v"><b>2.101</b><span>vistas por nota</span></td></tr><tr role="row"><td role="cell" class="sg-n">4</td><th role="rowheader" scope="row" class="sg-t">Cuánto vamos a pagar</th><td role="cell" class="sg-d">Los aumentos en la cuota del Subsidio de Salud y los trámites para acceder a los subsidios de la luz.</td><td role="cell" class="sg-v"><b>1.704</b><span>vistas por nota</span></td></tr><tr role="row"><td role="cell" class="sg-n">5</td><th role="rowheader" scope="row" class="sg-t">Qué pasa hoy</th><td role="cell" class="sg-d">Los cortes de luz por la tormenta, el horario de una marcha y cuándo jugaba San Martín.</td><td role="cell" class="sg-v"><b>1.575</b><span>vistas por nota</span></td></tr></tbody>
+      </table>
+    </div>
     <p class="txt rv">Las guías para no caer en estafas y para cuidar la salud fueron apenas tres notas, pero promediaron más de 4.100 vistas: el doble que el promedio. «El perfil de los estafadores en Tucumán» sumó 7.305.</p>
     
     
     
-    <section class="reel reel--verde rv" aria-roledescription="carrusel" aria-label="Las notas que más abrimos para resolver algo">
-      <div class="reel-head"><span>Las notas que más abrimos para resolver algo</span>
+    <div class="antesala"><h3 class="tit-m rv">Tres guías para tener a mano</h3><p class="txt rv">Cómo reconocer a un estafador, qué esperar de una alerta por lluvias y qué hacer ante la picadura de una araña peligrosa. Son notas que nos sacaron de una duda concreta. Recorrelas y guardá la que te pueda servir.</p></div><section class="reel reel--verde rv" aria-roledescription="carrusel" aria-label="Guías que abrimos para resolver algo">
+      <div class="reel-head"><span>Guías que abrimos para resolver algo</span>
         <div class="reel-nav"><button type="button" data-dir="-1" aria-label="Foto anterior">‹</button><button type="button" data-dir="1" aria-label="Foto siguiente">›</button></div>
       </div>
       <div class="reel-stage"><figure class="reel-slide on" aria-roledescription="diapositiva" aria-label="1 de 3"><img src="img/carrusel-resolver/estafadores.webp" alt="Tres hombres, dos con chalecos naranjas, cavan con palas junto a un muro de ladrillos sobre el césped." style="object-position:50% 50%"><figcaption class="reel-cap"><small>17 de mayo · 7.305 vistas</small><b>Cómo protegernos de las estafas</b><span>«El perfil de los estafadores en Tucumán: una guía para protegerse»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1137111/seguridad/perfil-estafadores-tucuman-guia-para-protegerse.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «El perfil de los estafadores en Tucumán: una guía para protegerse» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide cap-der" aria-roledescription="diapositiva" aria-label="2 de 3"><img src="img/carrusel-resolver/alerta-lluvia.webp" alt="Una familia cruza una peatonal bajo la lluvia, con una niña colgada de las manos de sus padres." style="object-position:50% 45%" loading="lazy"><figcaption class="reel-cap"><small>11 de febrero · 3.568 vistas</small><b>Alerta amarilla por lluvias</b><span>«De los 31 grados a la alerta amarilla por lluvias: cómo estará el tiempo en Tucumán este miércoles»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1123886/sociedad/de-31-grados-alerta-amarilla-lluvias-como-estara-tiempo-tucuman-este-miercoles.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «De los 31 grados a la alerta amarilla por lluvias: cómo estará el tiempo en Tucumán este miércoles» (se abre en otra pestaña)</span> →</a></figcaption></figure><figure class="reel-slide cap-der" aria-roledescription="diapositiva" aria-label="3 de 3"><img src="img/carrusel-resolver/aranas.webp" alt="Una araña de patas largas, de color marrón, sobre los dedos de una mano." style="object-position:50% 40%" loading="lazy"><figcaption class="reel-cap"><small>29 de mayo · 3.179 vistas</small><b>Arañas peligrosas</b><span>«Arañas peligrosas en Tucumán: cómo identificarlas, qué hacer ante una picadura y cuándo ir al médico»</span><a class="reel-link" href="https://www.lagaceta.com.ar/nota/1138790/sociedad/aranas-peligrosas-tucuman-como-identificarlas-hacer-ante-picadura-cuando-ir-al-medico.html" target="_blank" rel="noopener">Leer nota<span class="vh"> «Arañas peligrosas en Tucumán: cómo identificarlas, qué hacer ante una picadura y cuándo ir al médico» (se abre en otra pestaña)</span> →</a></figcaption></figure></div>
@@ -485,10 +548,36 @@ a:focus-visible,[data-tip]:focus-visible{outline:2px solid var(--lg);outline-off
   const sb = () => document.documentElement.style.setProperty('--sb', (innerWidth - document.documentElement.clientWidth) + 'px');
   addEventListener('resize', sb); sb();
 
-  // Slider de figuras de la portada (3 s)
-  const pf = [...document.querySelectorAll('.portada-fig img')];
-  if (pf.length > 1) { let k = 0; setInterval(() => { if (document.hidden) return; pf[k].classList.remove('on'); k = (k + 1) % pf.length; pf[k].classList.add('on'); }, 3000); }
-
+  // Portada: cada 6 s cambian la foto, el porcentaje y el color de fondo
+  const pg = document.querySelector('.pg');
+  if (pg) {
+    const T = 6000, fondos = pg.dataset.fondos.split('|'), btn = pg.querySelector('.pg-pausa');
+    const grupos = ['.pg-foto', '.pg-dato', '.pg-punto'].map(q => [...pg.querySelectorAll(q)]);
+    let k = 0, timer = null, pausado = false;
+    pg.style.setProperty('--t', T / 1000 + 's');
+    const ver = n => {
+      k = (n + fondos.length) % fondos.length;
+      pg.style.backgroundColor = fondos[k];
+      grupos.forEach(els => els.forEach((el, j) => el.classList.toggle('on', j === k)));
+      grupos[2].forEach((b, j) => b.setAttribute('aria-current', j === k));
+    };
+    const seguir = () => {
+      clearInterval(timer);
+      const quieto = pausado || document.hidden;
+      pg.classList.toggle('pausado', pausado); pg.classList.toggle('quieto', quieto);
+      btn.setAttribute('aria-label', pausado ? 'Reanudar' : 'Pausar');
+      if (!quieto) timer = setInterval(() => ver(k + 1), T);
+    };
+    const ir = n => { ver(n); const f = grupos[2][k].firstChild; f.style.animation = 'none'; f.offsetWidth; f.style.animation = ''; seguir(); };
+    btn.onclick = () => { pausado = !pausado; seguir(); };
+    grupos[2].forEach((b, j) => { b.onclick = () => ir(j); });
+    let x0 = null;
+    pg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    pg.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) ir(k + (dx < 0 ? 1 : -1)); x0 = null; });
+    document.addEventListener('visibilitychange', () => ir(k));
+    ver(0); seguir();
+  }
   // Barra de lectura bajo el encabezado
   const bar = document.querySelector('.prog');
   const prog = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
