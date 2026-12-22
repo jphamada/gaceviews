@@ -208,6 +208,50 @@ h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:M
 @media(max-width:700px){.photo-wrap{padding:0;margin:0 calc(-1 * max(5vw,16px))}.photo{border-radius:0}}
 /* Con movimiento reducido: solo un fundido suave, sin desplazamientos */
 @media(prefers-reduced-motion:reduce){.js .rv{transform:none;transition:opacity .8s ease}.js .photo img,.js .chart .col,.js .chart .dy i,.js .chart .bar,.js .chart .stk,.js .chart .dy em{opacity:1;transform:none;clip-path:none;transition:none}}
+/* Portada: slider a sangre; cambian la foto, el porcentaje y el color de fondo */
+.portada.pg{padding:0 max(5vw,16px);border:0;color:#fff;overflow:hidden;transition:background-color .9s ease}
+.pg-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 clamp(24px,4vw,64px);min-height:clamp(560px,calc(100vh - 110px),760px)}
+.pg .portada-txt{padding:clamp(36px,4vw,56px) 0}
+.pg .kick,.pg .kick b,.pg .t-s,.pg .t-a,.pg .t-b{color:#fff}
+.pg-logo img{display:block;width:clamp(210px,19vw,270px);height:auto}
+.pg-datos{display:grid;margin-top:clamp(22px,2.6vw,36px);padding-top:clamp(16px,1.8vw,24px);border-top:2px solid rgba(255,255,255,.55)}
+.pg-dato{grid-area:1/1;margin:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
+.pg-dato.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .3s,transform .6s ease .3s}
+.pg-dato b{font:900 clamp(46px,4.8vw,68px)/1 Merriweather,Georgia,serif;letter-spacing:-.02em}
+.pg-dato span{font:700 clamp(21px,2vw,28px)/1.2 Merriweather,Georgia,serif}
+.pg-ctrl{display:flex;align-items:center;gap:8px;margin-top:20px}
+.pg-ctrl button{border:0;background:none;padding:0;cursor:pointer;color:#fff}
+.pg-ctrl button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pg-punto{flex:0 1 64px;height:32px;display:flex;align-items:center}
+.pg-punto{position:relative}.pg-punto:after,.pg-punto i{content:"";position:absolute;left:0;right:0;top:14px;height:4px;border-radius:2px;background:#fff}
+.pg-punto:after{opacity:.4}.pg-punto i{transform:scaleX(0);transform-origin:0 50%}
+.pg-punto.on i{animation:pg-barra var(--t,6s) linear forwards}
+.pg.quieto .pg-punto.on i{animation:none;transform:none}
+@keyframes pg-barra{to{transform:none}}
+.pg-pausa{width:32px;height:32px;flex:none;position:relative}
+.pg-pausa:before{content:"";position:absolute;left:9px;top:9px;width:4px;height:14px;border:solid #fff;border-width:0 5px;box-sizing:content-box}
+.pg.pausado .pg-pausa:before{left:10px;top:8px;width:0;height:0;border:solid transparent;border-width:8px 0 8px 14px;border-left-color:#fff}
+html:not(.js) .pg-ctrl{display:none}
+.pg-fotos{position:relative}
+.pg-foto{position:absolute;left:0;top:clamp(28px,3vw,44px);width:100%;height:calc(100% - clamp(28px,3vw,44px));object-fit:contain;object-position:50% 100%;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s}
+.pg-foto.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease .15s,transform .9s cubic-bezier(.2,.7,.2,1) .15s}
+@media(max-width:900px){.pg-in{grid-template-columns:1fr;min-height:0}.pg .portada-txt{padding:32px 0 8px}.pg-fotos{height:min(84vw,460px)}.pg-foto{top:12px;height:calc(100% - 12px)}}
+/* Computadora: 590 px de alto a todo el ancho (medida de diseño: 1900 × 590) */
+@media(min-width:901px){
+  .pg-in{height:590px;min-height:0;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:0 clamp(24px,3vw,44px)}
+  .pg .portada-txt{padding:0}.pg .kick{margin-bottom:18px}
+  .pg-datos{margin-top:22px;padding-top:18px}.pg-ctrl{margin-top:12px}
+  .pg-foto{top:28px;height:calc(100% - 28px)}
+}
+.portada.pg{background:#1a6fd8}
+.pg .t-big{font-size:clamp(56px,18.4cqi,96px)}
+.pg-dato{align-content:flex-start}.pg-dato span{flex:1 1 190px}
+.pg-ctrl .pg-punto{flex:0 1 40px;min-width:0}
+.pg-ctrl{gap:6px}
+.pg-foto[src*="inundacion"]{top:14px}
+@media(min-width:901px){.pg-in{grid-template-columns:minmax(0,.72fr) minmax(0,1fr)}.pg-in{height:auto;min-height:600px}.pg .portada-txt{padding:26px 0 18px}.pg .portada-txt>*{width:100%}.pg .t-big{font-size:clamp(56px,17cqi,84px)}.pg .t-s{font-size:clamp(20px,5.6cqi,28px)}.pg .kick{margin-bottom:14px}.pg-datos{margin-top:16px;padding-top:14px;min-height:80px;box-sizing:border-box;align-items:start}.pg-dato{align-items:center;flex-wrap:nowrap}.pg-dato b{font-size:clamp(44px,3.6vw,60px)}.pg-dato span{font-size:clamp(18px,1.4vw,23px);flex:1}.pg-ctrl{margin-top:8px}}
+@media(max-width:900px){.pg-datos{min-height:96px;box-sizing:border-box}.pg .t-big{font-size:17cqi}}
+@media(prefers-reduced-motion:reduce){.pg-foto,.pg-dato{transform:none}}
 </style>
 </head>
 <body>
@@ -224,10 +268,10 @@ h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:M
   <div class="prog" aria-hidden="true"></div>
 </header>
 
-<section class="portada">
- <div class="globo">
+<section class="portada pg" aria-roledescription="carrusel" aria-label="Personajes del año">
+ <div class="pg-in">
   <div class="portada-txt">
-    <p class="kick pg-logo rv"><img src="img/anuario-2026-gris.svg" alt="Anuario 2026" width="512" height="105"></p>
+    <p class="kick pg-logo rv"><img src="img/anuario-2026-blanco.svg" alt="Anuario 2026" width="512" height="105"></p>
     <h1 class="tit">
       <span class="t-s rv">Qué</span>
       <span class="t-big t-a rv">comentamos</span>
@@ -235,17 +279,10 @@ h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:M
       <span class="t-big t-b rv">emociones</span>
       <span class="t-s rv">nos afectaron</span>
     </h1>
+    <div class="pg-datos"><p class="pg-dato on"><b>41%</b> <span>de apoyo y alegría en el Mundial</span></p><p class="pg-dato"><b>43%</b> <span>de indignación en marzo, con temporales</span></p><p class="pg-dato"><b>44%</b> <span>de apoyo y esperanza con el Papa</span></p><p class="pg-dato"><b>59%</b> <span>de indignación o burla en todo el año</span></p><p class="pg-dato"><b>35%</b> <span>de apoyo y alegría en sociedad y cultura</span></p><p class="pg-dato"><b>45%</b> <span>de indignación en seguridad y justicia</span></p><p class="pg-dato"><b>1.080</b> <span>comentarios sobre la visita del Papa</span></p><p class="pg-dato"><b>24%</b> <span>de apoyo y alegría en julio</span></p></div>
+    <div class="pg-ctrl"><button type="button" class="pg-pausa" aria-label="Pausar"></button><button type="button" class="pg-punto on" aria-label="41% de apoyo y alegría en el Mundial"><i></i></button><button type="button" class="pg-punto" aria-label="43% de indignación en marzo, con temporales"><i></i></button><button type="button" class="pg-punto" aria-label="44% de apoyo y esperanza con el Papa"><i></i></button><button type="button" class="pg-punto" aria-label="59% de indignación o burla en todo el año"><i></i></button><button type="button" class="pg-punto" aria-label="35% de apoyo y alegría en sociedad y cultura"><i></i></button><button type="button" class="pg-punto" aria-label="45% de indignación en seguridad y justicia"><i></i></button><button type="button" class="pg-punto" aria-label="1.080 comentarios sobre la visita del Papa"><i></i></button><button type="button" class="pg-punto" aria-label="24% de apoyo y alegría en julio"><i></i></button></div>
   </div>
-  <div class="portada-fig" aria-roledescription="carrusel" aria-label="Personajes del año">
-    <img class="on" src="img/portada/capitan-azul.webp" alt="El capitán de la Selección argentina vuela por el aire, lanzado por sus compañeros">
-    <img src="img/portada/papa-azul.webp" alt="El papa León XIV saluda en la misa" loading="lazy">
-    <img src="img/portada/egresadas-azul.webp" alt="Dos estudiantes chocan las palmas detrás de un micrófono" loading="lazy">
-    <img src="img/portada/inundacion-azul.webp" alt="Vecinos en una moto con acoplado durante la inundación" loading="lazy">
-    <img src="img/portada/bandera-azul.webp" alt="Una mujer festeja con una bandera de bienvenida a León XIV" loading="lazy">
-    <img src="img/portada/vendaje-azul.webp" alt="Un hombre con la nariz vendada" loading="lazy">
-    <img src="img/portada/retrato-azul.webp" alt="Una mujer de anteojos y pelo enrulado" loading="lazy">
-    <img src="img/portada/hinchas-azul.webp" alt="Un grupo de hinchas, varios con la camiseta argentina" loading="lazy">
-  </div>
+  <div class="pg-fotos"><img class="pg-foto on" src="img/portada/capitan-borde.webp" alt="El capitán de la Selección argentina vuela por el aire, lanzado por sus compañeros" width="1344" height="1091"><img class="pg-foto" src="img/portada/inundacion-borde.webp" alt="Vecinos en una moto con acoplado durante la inundación" width="1291" height="1144"><img class="pg-foto" src="img/portada/papa-borde.webp" alt="El papa León XIV saluda en la misa" width="1060" height="1122"><img class="pg-foto" src="img/portada/vendaje-borde.webp" alt="Un hombre con la nariz vendada" width="1352" height="842"><img class="pg-foto" src="img/portada/egresadas-borde.webp" alt="Dos estudiantes chocan las palmas detrás de un micrófono" width="1352" height="804"><img class="pg-foto" src="img/portada/retrato-borde.webp" alt="Retrato de Érika Álvarez" width="1205" height="1122"><img class="pg-foto" src="img/portada/bandera-borde.webp" alt="Una mujer festeja con una bandera de bienvenida a León XIV" width="798" height="1122"><img class="pg-foto" src="img/portada/hinchas-borde.webp" alt="Un grupo de hinchas, varios con la camiseta argentina" width="1352" height="874"></div>
  </div>
 </section>
 
@@ -524,8 +561,34 @@ h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:M
   const sb = () => document.documentElement.style.setProperty('--sb', (innerWidth - document.documentElement.clientWidth) + 'px');
   addEventListener('resize', sb); sb();
   // Slider de la portada
-  const pf = [...document.querySelectorAll('.portada-fig img')];
-  if (pf.length) { let k = 0; setInterval(() => { if (document.hidden) return; pf[k].classList.remove('on'); k = (k + 1) % pf.length; pf[k].classList.add('on'); }, 3000); }
+  const pg = document.querySelector('.pg');
+  if (pg) {
+    const T = 4000, btn = pg.querySelector('.pg-pausa');
+    const grupos = ['.pg-foto', '.pg-dato', '.pg-punto'].map(q => [...pg.querySelectorAll(q)]);
+    let k = 0, timer = null, pausado = false;
+    pg.style.setProperty('--t', T / 1000 + 's');
+    const ver = n => {
+      k = (n + grupos[0].length) % grupos[0].length;
+      grupos.forEach(els => els.forEach((el, j) => el.classList.toggle('on', j === k)));
+      grupos[2].forEach((b, j) => b.setAttribute('aria-current', j === k));
+    };
+    const seguir = () => {
+      clearInterval(timer);
+      const quieto = pausado || document.hidden;
+      pg.classList.toggle('pausado', pausado); pg.classList.toggle('quieto', quieto);
+      btn.setAttribute('aria-label', pausado ? 'Reanudar' : 'Pausar');
+      if (!quieto) timer = setInterval(() => ver(k + 1), T);
+    };
+    const ir = n => { ver(n); const f = grupos[2][k].firstChild; f.style.animation = 'none'; f.offsetWidth; f.style.animation = ''; seguir(); };
+    btn.onclick = () => { pausado = !pausado; seguir(); };
+    grupos[2].forEach((b, j) => { b.onclick = () => ir(j); });
+    let x0 = null;
+    pg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    pg.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) ir(k + (dx < 0 ? 1 : -1)); x0 = null; });
+    document.addEventListener('visibilitychange', () => ir(k));
+    ver(0); seguir();
+  }
   // Barra de lectura
   const bar = document.querySelector('.prog');
   const prog = () => {
