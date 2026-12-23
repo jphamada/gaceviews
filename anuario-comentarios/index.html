@@ -247,12 +247,12 @@ html:not(.js) .pg-ctrl{display:none}
 @media(min-width:901px){.pg-in{grid-template-columns:minmax(0,.72fr) minmax(0,1fr)}.pg-in{height:auto;min-height:600px}.pg .portada-txt{padding:26px 0 18px}.pg .portada-txt>*{width:100%}.pg .t-big{font-size:clamp(56px,17cqi,84px)}.pg .t-s{font-size:clamp(20px,5.6cqi,28px)}.pg .kick{margin-bottom:14px}.pg-datos{margin-top:16px;padding-top:14px;min-height:80px;box-sizing:border-box;align-items:start}.pg-dato{align-items:center;flex-wrap:nowrap}.pg-dato b{font-size:clamp(44px,3.6vw,60px)}.pg-dato span{font-size:clamp(18px,1.4vw,23px);flex:1}.pg-ctrl{margin-top:8px}}
 @media(max-width:900px){.pg-datos{min-height:96px;box-sizing:border-box}.pg .t-big{font-size:17cqi}}
 @media(prefers-reduced-motion:reduce){.pg-foto,.pg-dato{transform:none}}
-/* Ranking de temas */
-.rank{list-style:none;padding:0;margin:14px 0 0;gap:0}
-.rank .row{grid-template-columns:30px 240px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:16px}
-.rk-n{font:900 22px/1 Merriweather,Georgia,serif;color:var(--ind);text-align:right;font-variant-numeric:lining-nums tabular-nums}
-.rank .row:first-child{font-weight:700;font-size:19px}.rank .row:first-child .rk-n{font-size:32px}.rank .row:first-child .bar{height:24px}
-@media(max-width:600px){.rank .row{grid-template-columns:26px 132px 1fr;gap:10px;font-size:15px}.rank .row:first-child{font-size:16px}.rank .row:first-child .rk-n{font-size:26px}}
+/* Ranking de temas: solo puesto y tema */
+.rank{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:0 64px}
+.rank li{display:grid;grid-template-columns:46px 1fr;gap:16px;align-items:center;min-height:62px;border-bottom:1px solid var(--rule);font-size:19px;line-height:1.25}
+.rk-n{font:900 30px/1 Merriweather,Georgia,serif;color:var(--ind);text-align:right;font-variant-numeric:lining-nums tabular-nums}
+.rank li:first-child{font-weight:700;font-size:22px}.rank li:first-child .rk-n{font-size:42px}
+@media(max-width:700px){.rank{display:block}.rank li{min-height:54px;font-size:17px;grid-template-columns:40px 1fr;gap:14px}.rk-n{font-size:26px}.rank li:first-child{font-size:20px}.rank li:first-child .rk-n{font-size:36px}}
 </style>
 </head>
 <body>
@@ -342,9 +342,9 @@ html:not(.js) .pg-ctrl{display:none}
     <div class="chart rv">
       <h3>Qué temas nos indignaron más</h3>
       <p class="muted">Ranking de temas, del que más bronca nos dio al que menos, según el peso de la indignación en los comentarios de cada uno.</p>
-      <ol class="rows rank"><li class="row"><b class="rk-n">1</b><span>Ciudad y servicios</span><div aria-hidden="true"><div class="bar" style="width:100.00%;background:var(--ind)"></div></div></li><li class="row"><b class="rk-n">2</b><span>Política provincial y municipal</span><div aria-hidden="true"><div class="bar" style="width:93.87%;background:var(--ind)"></div></div></li><li class="row"><b class="rk-n">3</b><span>Seguridad y justicia</span><div aria-hidden="true"><div class="bar" style="width:91.97%;background:var(--ind)"></div></div></li><li class="row"><b class="rk-n">4</b><span>Política nacional</span><div aria-hidden="true"><div class="bar" style="width:85.54%;background:var(--ind)"></div></div></li><li class="row"><b class="rk-n">5</b><span>El propio foro</span><div aria-hidden="true"><div class="bar" style="width:79.04%;background:var(--ind)"></div></div></li><li class="row"><b class="rk-n">6</b><span>Economía y bolsillo</span><div aria-hidden="true"><div class="bar" style="width:76.05%;background:var(--ind)"></div></div></li><li class="row"><b class="rk-n">7</b><span>Internacional</span><div aria-hidden="true"><div class="bar" style="width:62.45%;background:var(--ind)"></div></div></li><li class="row"><b class="rk-n">8</b><span>Deportes</span><div aria-hidden="true"><div class="bar" style="width:61.81%;background:var(--ind)"></div></div></li><li class="row"><b class="rk-n">9</b><span>Sociedad y cultura</span><div aria-hidden="true"><div class="bar" style="width:43.94%;background:var(--ind)"></div></div></li><li class="row"><b class="rk-n">10</b><span>Clima e inundaciones</span><div aria-hidden="true"><div class="bar" style="width:35.27%;background:var(--ind)"></div></div></li></ol>
+      <ol class="rows rank"><li><b class="rk-n">1</b><span>Ciudad y servicios</span></li><li><b class="rk-n">2</b><span>Política provincial y municipal</span></li><li><b class="rk-n">3</b><span>Seguridad y justicia</span></li><li><b class="rk-n">4</b><span>Política nacional</span></li><li><b class="rk-n">5</b><span>El propio foro</span></li><li><b class="rk-n">6</b><span>Economía y bolsillo</span></li><li><b class="rk-n">7</b><span>Internacional</span></li><li><b class="rk-n">8</b><span>Deportes</span></li><li><b class="rk-n">9</b><span>Sociedad y cultura</span></li><li><b class="rk-n">10</b><span>Clima e inundaciones</span></li></ol>
     </div>
-    <p class="txt close rv">Lo que más nos indignó fue la ciudad: el transporte, las calles, las cloacas y los servicios (48%), por encima de la política provincial (46%) y de la nacional (41%). Fue un enojo con pocos insultos: apenas 5% de ataques, contra 29% en política nacional. Un lector lo resumió así: “Tucumán está lleno de fallas”.</p>
+    <p class="txt close rv">Lo que más nos indignó fue la ciudad: el transporte, las calles, las cloacas y los servicios, por encima de la política provincial y de la nacional. Fue un enojo con pocos insultos, muchos menos que en política nacional. Un lector lo resumió así: “Tucumán está lleno de fallas”.</p>
 
     <div class="citas">
       <h3 class="rv">Lo que escribimos</h3>
