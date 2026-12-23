@@ -129,9 +129,9 @@ body{color:var(--ink)}
 .lg-top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule)}
 .lg-bar{max-width:1280px;margin:0 auto;height:64px;padding:0 max(3vw,14px);display:flex;align-items:center;justify-content:center}
 .lg-logo img{display:block;height:auto;width:clamp(150px,16vw,205px)}
-.lg-nav{display:flex;justify-content:center;align-items:center;gap:6px 22px;height:44px;border-top:1px solid var(--rule);font:400 15px/1 Roboto,sans-serif;overflow-x:auto;white-space:nowrap;padding:0 14px;scrollbar-width:none}
-.lg-nav>*{flex:none}.lg-nav a{color:#000;text-decoration:none}.lg-nav a:hover{color:var(--lg)}
-.lg-tag{font-weight:700;font-size:12px;text-transform:uppercase;color:#fff;background:var(--lg);border-radius:3px;padding:5px 8px}
+.lg-nav{display:flex;justify-content:center;align-items:center;gap:6px 8px;height:44px;border-top:1px solid var(--rule);font:400 15px/1 Roboto,sans-serif;overflow-x:auto;white-space:nowrap;padding:0 14px;scrollbar-width:none}
+.lg-nav>*{flex:none}.lg-nav a{color:#000;text-decoration:none;border-radius:3px;padding:7px 9px;transition:background-color .25s ease,color .25s ease}.lg-nav a:hover{color:var(--lg)}.lg-nav a.on{background:var(--lg);color:#fff}
+.lg-nav .lg-tag{font-weight:700;font-size:12px;text-transform:uppercase}
 .lg-top .prog{position:absolute;top:auto;bottom:-1px;height:2px;background:var(--lg);z-index:1}
 .lg-logo:focus-visible,.lg-nav a:focus-visible{outline:2px solid var(--lg);outline-offset:3px;border-radius:3px}
 h1,h2,h3,.open,.pull,.fig b,.num,.toc b,.reel-cap b,.qt blockquote{font-family:Merriweather,Georgia,serif;font-stretch:normal}
@@ -261,13 +261,13 @@ html:not(.js) .pg-ctrl{display:none}
     <a class="lg-logo" href="https://www.lagaceta.com.ar/" aria-label="LA GACETA, ir a la portada"><img src="img/lagaceta-logo.svg" alt="LA GACETA" width="205" height="22"></a>
   </div>
   <nav class="lg-nav" aria-label="Las cuatro historias">
-    <span class="lg-tag">Anuario 2026</span>
+    <a class="lg-tag on" href="#inicio" aria-current="true">Anuario 2026</a>
     <a href="#bronca">La bronca</a><a href="#mundial">El Mundial</a><a href="#papa">El Papa</a><a href="#foro">El foro</a>
   </nav>
   <div class="prog" aria-hidden="true"></div>
 </header>
 
-<section class="portada pg" data-fondos="#008552|#1a6fd8|#008552|#d6453d|#008552|#6a4ce2|#008552|#cc7600" style="background-color:#008552" aria-roledescription="carrusel" aria-label="Personajes del año">
+<section class="portada pg" id="inicio" data-fondos="#008552|#1a6fd8|#008552|#d6453d|#008552|#6a4ce2|#008552|#cc7600" style="background-color:#008552" aria-roledescription="carrusel" aria-label="Personajes del año">
  <div class="pg-in">
   <div class="portada-txt">
     <p class="kick pg-logo rv"><img src="img/anuario-2026-blanco.svg" alt="Anuario 2026" width="512" height="105"></p>
@@ -596,6 +596,22 @@ html:not(.js) .pg-ctrl{display:none}
     bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
   };
   addEventListener('scroll', prog, { passive: true }); prog();
+  // Menú: marca el bloque que se está leyendo
+  const nav = document.querySelector('.lg-nav'), links = [...nav.querySelectorAll('a[href^="#"]')];
+  const bloques = links.map(a => document.querySelector(a.getAttribute('href')));
+  let act = 0;
+  const marcar = () => {
+    const linea = document.querySelector('.lg-top').offsetHeight + innerHeight * 0.25;
+    let n = 0;
+    bloques.forEach((b, i) => { if (b.getBoundingClientRect().top <= linea) n = i; });
+    if (n === act) return;
+    act = n;
+    links.forEach((a, i) => { a.classList.toggle('on', i === n); if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    // en celular el menú se corre solo para que el botón marcado quede a la vista
+    const a = links[n];
+    nav.scrollTo({ left: n ? a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2 : 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  };
+  addEventListener('scroll', marcar, { passive: true }); addEventListener('resize', marcar); marcar();
 })();
 </script>
 </body>
